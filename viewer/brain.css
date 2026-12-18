@@ -1,0 +1,132 @@
+#brain-atlas{background:#101923;color:#eef4ff;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border:0;box-sizing:border-box}
+#brain-atlas[open],#brain-atlas .ba-content{display:flex;flex-direction:column;gap:8px;min-height:0}
+#brain-atlas [hidden]{display:none!important}
+#brain-atlas :is(button,select,input){font:inherit;min-width:0;min-height:44px;border-radius:12px;padding:6px;color:inherit;background:#202e40;border:1px solid #354358;line-height:1.2}
+#brain-atlas :is(header,.ba-row,nav){display:flex;gap:5px;align-items:center;justify-content:space-between;position:static;flex-wrap:wrap}
+#brain-atlas strong{font-size:1.13em}
+#brain-atlas :is(.ba-row,nav)>button{flex:1 1 auto}
+#brain-atlas button[aria-pressed=true]{background:#184441;border-color:#67decb;color:#c7fff5}
+#brain-atlas .ba-content,#brain-atlas .ba-stage,#brain-atlas :is(#ba-world,#ba-scan){flex:1;min-width:0;min-height:0}
+#brain-atlas .ba-stage{display:flex;background:radial-gradient(#26394d,#0a131d);border-radius:16px;overflow:hidden}
+#brain-atlas :is(#ba-world,#ba-scan){position:relative;display:grid;place-items:center;overflow:hidden}
+#brain-atlas canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+#brain-atlas #ba-scan{container-type:size;background:black}
+#brain-atlas #ba-scan canvas{width:min(100cqw,100cqh);height:min(100cqw,100cqh);margin:auto}
+#brain-atlas .ba-tools{position:absolute;right:5px;bottom:5px;display:flex;gap:4px}
+#brain-atlas .ba-tools button{width:44px}
+#brain-atlas .ba-controls{max-height:45%;overflow:auto;overscroll-behavior:contain}
+#brain-atlas :is(#ba-info,#ba-model,#ba-mri){display:grid;gap:7px;padding:5px 0}
+#brain-atlas p{margin:0}
+#brain-atlas input{width:100%;accent-color:#6ee6d0}
+#brain-atlas dialog{color:inherit;background:#142130;width:min(94vw,460px);max-height:80dvh;padding:12px;box-sizing:border-box;border-radius:16px;border:1px solid #456}
+#brain-atlas dialog[open]{display:flex;flex-direction:column;gap:8px}
+#brain-atlas dialog::backdrop{background:#03080d99}
+#brain-atlas dialog .ba-row button{flex:0 0 72px}
+#ba-results{display:grid;gap:4px;overflow:auto;overscroll-behavior:contain}
+#ba-results button{text-align:left}
+@media(max-width:620px){#brain-atlas .ba-stage{flex-direction:column}}
+@media(orientation:landscape) and (max-height:610px){#brain-atlas .ba-content{flex-direction:row}#brain-atlas .ba-controls{width:35%;max-height:none}#brain-atlas .ba-stage{flex-direction:row}}
+#brain-atlas nav{transform:none;inset:auto;max-width:none;width:100%;padding:0;box-sizing:border-box;height:auto;flex:none}
+#brain-atlas header{transform:none;inset:auto;width:100%;padding:0;height:auto;flex:none}
+#brain-atlas #ba-world canvas{display:block;opacity:1;visibility:visible;transform:none}
+#neuro-studies summary,#brain-atlas summary,#brain-atlas a{min-height:44px;display:flex;align-items:center;color:#84e6d8;cursor:pointer}
+#neuro-studies .views{display:flex;flex-wrap:wrap}
+#neuro-studies button{min-height:44px}
+#brain-atlas .ba-controls{scroll-padding:8px}
+#brain-atlas .ba-controls>section{margin:0;padding:4px;border:none}
+#brain-atlas #ba-player:not([hidden]){display:grid;gap:6px}
+#brain-atlas #ba-player button{min-width:44px}
+#brain-atlas #ba-mri select{max-width:100%}
+#brain-atlas .ba-row output{font-variant-numeric:tabular-nums}
+#brain-atlas #ba-info strong{overflow-wrap:anywhere}
+#brain-atlas :is(#ba-controls,#ba-info,small,p){line-height:1.35}
+#brain-atlas button:disabled{opacity:.55}
+#brain-atlas button:focus-visible{outline:2px solid #ffdb89;outline-offset:-3px}
+#brain-atlas button:active{background:#24605a}
+#brain-atlas #ba-gap{padding:6px 0}
+#brain-atlas #ba-gap button{width:100%}
+#brain-atlas #ba-world canvas{touch-action:none}
+body.large-ui #brain-atlas{font-size:1.15rem}
+@media(max-width:380px){#brain-atlas{font-size:.91rem}}
+#brain-atlas .cord-view canvas{position:static;flex:none;display:block;aspect-ratio:1;width:min(100%,48dvh);height:auto;margin:auto;touch-action:pan-y}
+#brain-atlas .cord-view>*{flex-shrink:0}
+#brain-atlas .cord-view{overflow:auto}
+#brain-atlas .cord-view .ba-row{position:sticky;top:-12px;background:#142130;z-index:2}
+#neuro-studies summary::after{content:"＋";margin-left:auto}
+#neuro-studies[open] summary::after{content:"−"}
+#brain-atlas .ba-badge{position:absolute;top:6px;left:6px;max-width:calc(100% - 12px);padding:5px 9px;border-radius:10px;background:#0d2929ef;color:#adfff4;z-index:1;pointer-events:none;overflow-wrap:anywhere}
+#brain-atlas .ba-controls{position:relative}
+#ba-results button{flex-shrink:0}
+#brain-atlas dialog:not(.cord-view){max-height:86dvh}
+#brain-atlas #ba-guides-canvas{pointer-events:none;z-index:1}
+#ba-sides{pointer-events:none;position:absolute;top:45%;inset-inline:4px;display:flex;justify-content:space-between;z-index:2}
+#ba-sides b{background:#081624df;color:#fff;border-radius:6px;min-width:21px;text-align:center;padding:3px;font-size:15px}
+#ba-sides b:empty{display:none}
+#ba-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;line-height:1.45}
+#ba-legend span:before{display:inline-block;content:"";width:11px;height:11px;border-radius:3px;background:var(--swatch);margin-right:5px}
+#brain-atlas #ba-gap .ba-row button{width:auto}
+body.large-ui #brain-atlas,body.large-ui #brain-atlas :is(button,select,strong,p,small,summary,output,#ba-legend){font-size:max(18px,var(--reading-size,18px));line-height:1.27}
+body.large-ui #brain-atlas :is(button,select){font-size:max(18px,var(--button-size,18px))}
+@media(orientation:landscape) and (max-height:610px){
+ #brain-atlas .ba-controls{width:43%}
+ #brain-atlas #ba-player{padding:0}
+ #brain-atlas #ba-player .ba-row{align-items:center;gap:4px}
+ #brain-atlas #ba-exit{flex:0 1 auto}
+ #brain-atlas #ba-player button,#brain-atlas #ba-player select{padding:4px}
+}
+@media(min-width:900px){#brain-atlas .ba-controls{font-size:18px}#brain-atlas nav button{font-size:18px}}
+#ba-orientation,#explore-axis{font-size:14px;font-weight:600;color:#edf7ff;position:absolute;pointer-events:none;z-index:3;padding:4px 8px;border-radius:9px;background:#0b1a2aea;white-space:nowrap;line-height:1.2}
+#ba-orientation{top:4px;left:50%;transform:translateX(-50%)}
+#explore-axis{bottom:76px;left:50%;transform:translateX(-50%)}
+#brain-atlas .ba-badge{top:31px}
+#brain-atlas #ba-player{overflow:visible}
+#brain-atlas #ba-player a{justify-content:center;padding-inline:4px}
+#brain-atlas #ba-player .ba-row:first-child{position:sticky;top:0;z-index:2;background:#101923}
+@media(orientation:landscape) and (max-height:610px){
+ #brain-atlas #ba-player .ba-row:first-child{display:grid;grid-template-columns:1fr auto auto}
+ #brain-atlas #ba-player{gap:3px}
+ #brain-atlas #ba-player .ba-row:first-child strong{font-size:17px}
+ #brain-atlas #ba-player .ba-row:first-child a{font-size:16px}
+ #brain-atlas .ba-controls{scrollbar-width:auto}
+ #explore-axis{left:12px;bottom:12px;transform:none}
+}
+/* Keep native WebKit focus at reading scale without disabling user zoom. */
+#brain-atlas dialog input[type=search],#brain-atlas select{font-size:max(16px,1em);flex-shrink:0}
+body.large-ui #brain-atlas dialog input[type=search]{font-size:max(18px,1em,var(--reading-size,18px))}
+
+#stage .corner #bone-guide{min-height:44px;min-width:44px;padding:4px 8px;border-radius:12px;font-size:14px;line-height:1.15;background:#17212eee;border:1px solid #647489;color:white}
+#stage .corner #bone-guide[aria-pressed=true]{background:#133435ed;color:#96f7e3;border-color:#4ba99b}
+@media(max-width:360px){#stage .corner #bone-guide{font-size:12px;padding-inline:5px}}
+body:is([data-studio],[data-lesson],.moving) #bone-guide{display:none}
+#brain-atlas #ba-close{font-size:24px;line-height:1;min-width:44px}
+#brain-atlas .ba-controls{overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:auto}
+#brain-atlas .ba-controls,#brain-atlas #ba-info,#brain-atlas #ba-model,#brain-atlas #ba-mri{min-width:0;max-width:100%;overscroll-behavior:none}
+#brain-atlas[data-view="2"] #ba-mri{position:sticky;top:0;z-index:3;background:#0c1622}
+#brain-atlas[data-view="2"] #ba-info{scroll-margin-top:130px}
+#brain-atlas[data-view="2"] #ba-mri small{font-size:.84em}
+#brain-atlas #ba-location{overflow-wrap:anywhere}
+@media(max-height:520px),(max-width:360px){
+ #brain-atlas[data-view="2"] #ba-mri{position:static}
+}
+#brain-atlas[data-view="2"] .ba-controls:has(#ba-mri:not([hidden])){display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none}
+#brain-atlas[data-view="2"] #ba-mri{position:static;flex:none}
+#brain-atlas[data-view="2"] #ba-model{display:block;min-height:0;overflow:auto;overscroll-behavior:contain}
+
+#brain-atlas[data-view="2"] #ba-model>small{display:block;margin:8px 0}
+#brain-atlas[data-view="2"] #ba-model{min-height:58px}
+#brain-atlas[data-view="2"] #ba-mri{max-height:calc(100% - 64px);overflow-y:auto}
+#brain-atlas[data-view="2"] #ba-location{font-size:1em}
+
+#brain-atlas[data-view="2"] #ba-model[hidden]{display:none}
+#brain-atlas[data-view="2"] #ba-model{scrollbar-width:thin;scrollbar-color:#75ccc2 #15232f}
+#brain-atlas[data-view="2"] #ba-model>small{font-size:1em}
+@media(max-height:460px),(max-width:360px){
+ #brain-atlas[data-view="2"] #ba-model{border-top:2px solid #45635f;scroll-padding-block:6px}
+ #brain-atlas[data-view="2"] #ba-model::before{content:"More controls ↓";display:block;font-size:14px;color:#91e3d9;text-align:center;padding-bottom:3px}
+}
+#brain-atlas #ba-model nav{display:grid;grid-template-columns:1fr 1fr}
+#brain-atlas #ba-expand{width:100%;color:#8be4d6;min-height:44px;margin-block:4px}
+#brain-atlas #ba-expand[aria-expanded=true]{background:#144743}
+@media(orientation:landscape) and (max-height:460px){
+ #brain-atlas .ba-badge{display:none}
+}

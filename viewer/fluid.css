@@ -1,0 +1,215 @@
+/* Navigation and transition language. Only UI surfaces move. */
+:root {
+  --ui-out: cubic-bezier(0.2, 0.82, 0.24, 1);
+  --ui-spring: cubic-bezier(0.2, 0.85, 0.27, 1.045);
+  --ui-press: 120ms;
+  --ui-panel: 220ms;
+  --ui-drawer: 280ms;
+}
+
+header nav,
+.study-tabs {
+  isolation: isolate;
+}
+body header nav button.active,
+#studies .study-tabs button.chosen {
+  position: relative;
+  isolation: auto;
+  color: #95f6e4;
+  background: transparent;
+  border-color: transparent;
+}
+body header nav button.active::before,
+#studies .study-tabs button.chosen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #1b3c40;
+  border: 1px solid #6deed548;
+  border-radius: inherit;
+  transform-origin: left;
+}
+#studies .study-tabs button.chosen::before {
+  inset: -1px;
+}
+#studies .study-tabs button:not(.chosen):hover:enabled {
+  background: #ffffff09;
+  border-color: transparent;
+}
+#studies .study-tabs button.chosen:hover:enabled {
+  background: transparent;
+  border-color: transparent;
+}
+#studies #study-scroll .study-start {
+  position: relative;
+  background: linear-gradient(108deg, #193e42, #1b303b);
+  border-color: #65e5ce52;
+  padding: 15px 42px 15px 15px;
+  margin: 0 0 7px;
+}
+#studies #study-scroll .study-start b {
+  font-size: 1.1em;
+  color: #97f8e9;
+}
+#studies #study-scroll .study-start small {
+  color: #d1e6e7;
+}
+#studies #study-scroll .study-start::after,
+#studies #study-scroll .study-tours::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 18px;
+  top: calc(50% - 5px);
+  color: #82dacc;
+}
+#studies #study-scroll .study-tours {
+  position: relative;
+  margin: 0 0 4px;
+  padding-right: 40px;
+}
+#studies #study-scroll .study-start:hover:enabled {
+  border-color: #82dacc;
+}
+#studies #study-scroll [data-study="return"] {
+  color: var(--mint);
+}
+#studies #study-scroll [data-study="return"]:not(:only-child) b {
+  font-weight: 550;
+}
+
+@media (max-width: 479px) {
+  /* Leave room for full camera labels without covering Nerves. */
+  body #stage #orientation,
+  body #stage #orientation select {
+    width: 101px;
+  }
+  body #stage #orientation select {
+    padding-left: 3px;
+  }
+}
+@media (max-width: 355px) {
+  body #stage #orientation,
+  body #stage #orientation select {
+    width: 95px;
+  }
+}
+/* Dismissed panels immediately relinquish input, including in browsers that
+   support deferring display:none until the end of a closing animation. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.calm) :is(header nav, .study-tabs) button.glide::before {
+    animation: ui-pill var(--ui-drawer) var(--ui-spring);
+  }
+  body:not(.calm)
+    :is(#studies, #lab, #left, #inspector, header nav, #dock, #help, #reader, #transport)
+    button:enabled:not(.quiz-choice) {
+    transition:
+      color var(--ui-press),
+      background-color var(--ui-press),
+      scale var(--ui-press) var(--ui-out);
+  }
+  body:not(.calm)
+    :is(#studies, #lab, #left, #inspector, #dock, #help, #reader, #transport)
+    button:enabled:active:not(.quiz-choice) {
+    scale: 0.977;
+    transition-duration: 60ms;
+  }
+  body:not(.calm) #nerve-panel:not([hidden]) {
+    animation: ui-appear var(--ui-panel) var(--ui-out);
+  }
+  body:not(.calm) #study-bar:not([hidden]) {
+    animation: ui-dim var(--ui-panel) var(--ui-out);
+  }
+  body:not(.calm) dialog[open]::backdrop {
+    animation: ui-dim var(--ui-panel) ease-out;
+  }
+  body:not(.calm) dialog[open] {
+    animation: ui-sheet var(--ui-drawer) var(--ui-out);
+  }
+  @media (max-width: 1040px) {
+    body.menu:not(.calm) #left {
+      animation: ui-drawer var(--ui-drawer) var(--ui-out);
+    }
+    body.menu:not(.calm) #shade {
+      animation: ui-dim var(--ui-panel) ease-out;
+    }
+  }
+  @supports (transition-behavior: allow-discrete) {
+    body:not(.calm) dialog:not([open]) {
+      visibility: visible;
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      translate: 0 27px;
+      transition:
+        opacity 155ms ease-out,
+        translate 155ms ease-out,
+        display 155ms allow-discrete,
+        overlay 155ms allow-discrete;
+    }
+    body:not(.calm) dialog:not([open])::backdrop {
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        opacity 155ms ease-out,
+        display 155ms allow-discrete,
+        overlay 155ms allow-discrete;
+    }
+    @media (max-width: 1040px) {
+      body:not(.calm, .menu, [data-studio]) #left {
+        opacity: 0;
+        translate: -44px 0;
+        transition:
+          opacity 155ms ease-out,
+          translate 155ms ease-out,
+          display 155ms allow-discrete;
+      }
+      body:not(.menu) #left,
+      body:not(.menu) #left * {
+        pointer-events: none;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(button, .track::after) {
+    transition: none !important;
+  }
+}
+@keyframes ui-pill {
+  from {
+    transform: translateX(var(--pill-travel)) scaleX(var(--pill-width));
+  }
+}
+@keyframes ui-sheet {
+  from {
+    translate: 0 36px;
+    opacity: 0.3;
+  }
+}
+@keyframes ui-appear {
+  from {
+    translate: 0 12px;
+    opacity: 0.55;
+  }
+}
+@keyframes ui-drawer {
+  from {
+    translate: -68px 0;
+    opacity: 0.32;
+  }
+}
+@keyframes ui-dim {
+  from {
+    opacity: 0;
+  }
+}

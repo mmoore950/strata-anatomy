@@ -1,0 +1,288 @@
+three
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+@fontsource-variable/inter
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+# Anatomy model attribution
+
+HuBMAP Human Reference Atlas (HRA) 3D Reference Object Library, female (Visible Human Female) reference organs.
+Creators: Kristen Browne and Heidi Schlehlein, with Bruce W. Herr II, Ellen Quardokus, Andreas Bueckle and Katy Börner. Publisher: HuBMAP. Funder: National Institutes of Health (award OT2OD026671).
+
+- Model/data license: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode)), as stated in the library's `LICENSE` file and on each reference organ's release page.
+- Source models: `VH_Female/v1.2/` in [hubmapconsortium/ccf-3d-reference-object-library](https://github.com/hubmapconsortium/ccf-3d-reference-object-library) at commit `f1a3a63f110e27ff0736047d52d04dba5d3087f9`: uterus, left and right fallopian tubes, left and right ovaries, vagina, ligaments of uterus and ovaries, blood vasculature of uterus, and urinary bladder.
+- Ontology terms: the ASCT+B to 3D crosswalk ([doi:10.48539/HBM595.JNGT.446](https://doi.org/10.48539/HBM595.JNGT.446)) from [hubmapconsortium/ccf-releases](https://github.com/hubmapconsortium/ccf-releases) at commit `b036a91aaf7234f462b1249d4a5f4fb0e982f412`.
+- Retrieved: 2026-10-16.
+- Full hashes and source-to-runtime mapping: [manifest.json](manifest.json).
+- How to cite the library: Kristen Browne, Heidi Schlehlein, Bruce W. Herr II, Ellen Quardokus, Andreas Bueckle, Katy Börner. 2022. _HuBMAP CCF 3D Reference Object Library_. https://humanatlas.io/3d-reference-library. Individual organ DOIs are listed in [model-inputs.json](../../scripts/model-inputs.json).
+
+Changes by OrganUI (2026): selected 45 named mesh nodes from 9 source files, grouped them into 27 structures, recentered and uniformly scaled coordinates, recomputed smooth normals, dropped vertex colours, assigned illustrative colors, and combined them into one GLB. No decimation or invented anatomy.
+
+`public/models/reproductive.glb` and screenshots of it are adaptations distributed under CC BY 4.0. The MIT license for original application code does not relicense them. Keep this attribution, the license link and the modification notice when redistributing. Neither HuBMAP nor the creators endorse this demonstration.
+Strata adapted the OrganUI model by rescaling it, relabeling, assigning colors, quantizing meshes and simplifying surfaces for mobile use. Source https://github.com/organui/uterus-3d
+
+fflate 0.8.3 - https://github.com/101arrowz/fflate
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Strata female overview · Open Anatomy 3D 0.1.0 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Strata converted the named surfaces, regrouped layers, adjusted colors and simplified mobile geometry.
+# Attribution
+
+The models are adapted works. Anyone who displays or redistributes them must
+keep these credits.
+
+## Credit line
+
+> Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0);
+> female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0);
+> female body: MakeHuman (CC0). Modified by open-anatomy-3d
+> (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.
+
+The `open-anatomy-3d` package exports this as `ATTRIBUTION`.
+
+## Sources
+
+### BodyParts3D 4.0 — both models
+
+© The Database Center for Life Science (DBCLS), licensed under
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+Source: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/
+(`isa_BP3D_4.0_obj_99`, `partof_BP3D_4.0_obj_99`, `*_element_parts.txt`).
+
+The dataset README (2025-02-27) states CC BY 4.0. The headers inside the 2013
+OBJ files still carry the older "CC BY-SA 2.1 Japan" notice; the current
+published terms are the ones applied here.
+
+### Human Reference Atlas — 3D Reference Organ Set, united female v1.10 — female model
+
+HuBMAP / Cyberinfrastructure for Network Science Center, Indiana University,
+licensed under **CC BY 4.0**.
+Source: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.10/
+Used for the female-specific organs: breast (mammary glandular) tissue,
+uterus, ovaries, fallopian tubes and vagina.
+
+### MakeHuman — female model
+
+hm08 base mesh, female targets and default rig/weights, **CC0 1.0**
+(https://github.com/makehumancommunity/makehuman). Used for the female skin
+surface. No attribution is required; credited for transparency.
+
+## What was changed
+
+Generated by [`pipeline/`](pipeline):
+
+- **Male model:** about 2,200 BodyParts3D meshes classified into 128 named
+  structures by FMA part-of membership and English name; cavities, hair and
+  a few tiny ligaments dropped. Each structure's meshes were merged and
+  decimated with meshoptimizer (about 6.4M → 1.0M triangles), converted from
+  millimetres/Z-up to metres/Y-up, then quantized and compressed with
+  `EXT_meshopt_compression`.
+- **Joint hotspots** (shoulder, elbow, wrist, hip, knee, ankle) are not
+  meshes; their centres are computed from the adjoining bone ends and stored
+  in the catalog.
+- **Female model:** an average young adult MakeHuman female body, posed into
+  the same relaxed anatomical pose as the male model and subdivided; the
+  BodyParts3D anatomy fitted into it with a thin-plate-spline warp driven by
+  about 600 matched landmarks; male-only structures dropped and the HRA female
+  organs added (extracted, decimated and compressed).
+
+Brain MRI study
+Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+MNI ICBM 152 nonlinear symmetric T1, 2009a. Fonov et al. Template averaged from MRI data. Adapted to a 2 mm teaching volume from the Nilearn distribution. Provided as is without warranty.
+https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+https://github.com/nilearn/nilearn/tree/main/nilearn/datasets/data
+
+Visible Human Project · Regional MRI
+Courtesy of the U.S. National Library of Medicine. These adapted historical images do not reflect the most current or accurate data available from NLM. No endorsement by NLM is implied.
+Strata resampled, masked and reduced the grayscale levels of selected male and female scans. The stations are separate. The colored sections come from 3D models. Use for anatomy study only.
+https://www.nlm.nih.gov/research/visible/visible_human.html
+
+Strata converted the 3D models into labeled voxel sections. The male sections adapt Z-Anatomy and are licensed under CC BY-SA 4.0. The female sections adapt Open Anatomy 3D, including BodyParts3D, HuBMAP and MakeHuman, and are licensed under CC BY 4.0. See the model credits in the guide. These sections are separate from MRI.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://creativecommons.org/licenses/by/4.0/
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. The Strata kidney surfaces use BodyParts3D 4.0 FJ3145 and FJ3147, aligned and quantized for the 3D atlas. The male model sections incorporate these two surfaces. MRI kidney labels use a separate MRI data pipeline.
+https://creativecommons.org/licenses/by/4.0/
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. The Strata adrenal gland surfaces use BodyParts3D 4.0 FJ3129 (left) and FJ3130 (right), aligned and quantized for the 3D atlas. The derived male model sections incorporate these surfaces. The distinct MRI tissues use their original independent source data.
+https://creativecommons.org/licenses/by/4.0/
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+
+Native libraries: see CAPACITOR-LICENSE.txt, APACHE-LICENSE.txt and CORDOVA-NOTICE.txt.
+
+Inner ear fluid spaces adapted from Jannik Stebani, Martin Blaimer, Tilman Neun, Daniël M. Pelt and Kristen Rak, Human Inner Ear Anatomy: Labeled Volume CT Data of Inner Ear Fluid Space and Anatomical Landmarks (2023), specimens 1 and 22. Segmented surfaces were smoothed, simplified and fitted to the atlas. The sides come from different specimens. Approximate teaching placement, not a scan of the atlas subject. https://doi.org/10.5281/zenodo.8277159 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

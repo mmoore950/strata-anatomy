@@ -1,0 +1,11 @@
+{
+  "appId": "",
+  "appName": "Strata",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#10151d"
+  },
+  "packageClassList": []
+}

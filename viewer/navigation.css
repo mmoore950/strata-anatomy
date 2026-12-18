@@ -1,0 +1,425 @@
+/* Anchor the modes to the viewport. Neither history availability nor the
+   width of the wordmark participates in their layout. */
+body header nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(536px, calc(100% - 514px));
+  padding: 3px;
+  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 15px;
+}
+body header nav button,
+body.mobile-build header nav button {
+  padding: 0 2px;
+  font-size: 14px;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  text-align: center;
+  font-weight: 560;
+  border-radius: 11px;
+  color: #b6c1d0;
+  min-height: 44px;
+  min-width: 0;
+}
+body header nav button:active:enabled {
+  background-color: #63e6cf20;
+}
+body header nav button.active {
+  color: #9df8e6;
+  font-weight: 680;
+}
+body.large-ui header nav button {
+  font-size: 16px;
+}
+body header .commands {
+  margin-inline-start: auto;
+  gap: 0;
+}
+#extra-tools {
+  display: flex;
+}
+#more-tools,
+#extra-tools span {
+  display: none;
+}
+body header .commands button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+@media (max-width: 1040px) {
+  body header nav {
+    width: min(504px, calc(100% - 412px));
+  }
+}
+@media (max-width: 760px) {
+  body header nav {
+    width: min(450px, calc(100% - 296px));
+    grid-template-columns: 1fr 1.45fr 0.84fr 1.16fr;
+  }
+  body header nav button,
+  body.mobile-build header nav button {
+    font-size: 13px;
+  }
+  body.large-ui header nav button {
+    font-size: 15px;
+  }
+  body header .commands [data-act="screen"] {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  body header {
+    padding: 0;
+  }
+  body header nav {
+    width: calc(100% - 88px);
+    grid-template-columns: 1fr 1.48fr minmax(44px, 0.8fr) 1.18fr;
+  }
+  body header .brand {
+    display: none;
+  }
+  body[data-studio] header .brand {
+    display: flex;
+    width: 44px;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+  }
+  body header .commands [data-act="undo"] {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  #more-tools {
+    display: inline-flex;
+  }
+  #more-tools[aria-expanded="true"] {
+    background: #63e6cf1c;
+    color: var(--mint);
+  }
+  #extra-tools {
+    display: none;
+    position: absolute;
+    right: 6px;
+    top: calc(100% + 3px);
+    width: min(246px, 94vw);
+    background: #1a202a;
+    border: 1px solid #3c4550;
+    border-radius: 14px;
+    box-shadow: 0 14px 32px #05090fa8;
+    padding: 5px;
+  }
+  #more-tools[aria-expanded="true"] + #extra-tools {
+    display: grid;
+  }
+  body header .commands #extra-tools button {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 12px;
+    font-size: 14px;
+    padding: 0 12px;
+    min-height: 46px;
+  }
+  body[data-studio] header .commands #extra-tools [data-act="redo"] {
+    display: none;
+  }
+  #extra-tools span {
+    display: inline;
+  }
+  body.large-ui header nav {
+    grid-template-columns: 1fr 1.26fr minmax(44px, 0.78fr) 1.2fr;
+  }
+}
+@media (max-width: 360px) {
+  body header nav button,
+  body.mobile-build header nav button {
+    font-size: 12px;
+  }
+  body.large-ui header nav {
+    grid-template-columns: 1fr 1.12fr 44px 1.23fr;
+  }
+  body.large-ui header nav button {
+    font-size: clamp(13px, 4vw, 14px);
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  body.mobile-build header {
+    border-bottom: 0;
+  }
+  body.mobile-build header nav {
+    padding-block: 0;
+    border-block: none;
+    border-radius: 11px;
+  }
+  body.mobile-build header nav button {
+    min-height: 44px;
+  }
+}
+#demo-picker {
+  width: min(420px, 94vw);
+  max-height: min(75dvh, 610px);
+  color: var(--fg);
+  background: #191f29;
+  padding: 15px 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#demo-picker[open] {
+  display: flex;
+  flex-direction: column;
+}
+#demo-picker::backdrop {
+  background: #070b12ad;
+}
+#demo-picker .heading {
+  justify-content: space-between;
+  flex: none;
+}
+#demo-title {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+#cancel-demo {
+  color: var(--mint);
+  min-height: 44px;
+  font-size: 14px;
+}
+#demo-picker p {
+  font-size: 14px;
+  margin: 5px 0 14px;
+  color: var(--sub);
+}
+#demo-picker label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+#find-demo {
+  border: 1px solid #444e5b;
+  background: #10151d;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  min-height: 44px;
+}
+#demo-picker #demo-count {
+  margin: 12px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#demo-results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 70px;
+  scrollbar-width: thin;
+}
+#demo-results button {
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  gap: 3px;
+  width: 100%;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  min-height: 52px;
+}
+#demo-results b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+#demo-results span {
+  font-size: 13px;
+  color: var(--mint);
+}
+body.large-ui #demo-results :is(b, span),
+body.large-ui #demo-picker p {
+  font-size: 16px;
+}
+@media (max-height: 515px) {
+  #demo-picker {
+    max-height: 96dvh;
+    padding-block: 6px;
+  }
+  #demo-picker p {
+    margin: 0 0 5px;
+  }
+  #demo-picker #demo-count {
+    margin: 5px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.calm) #more-tools[aria-expanded="true"] + #extra-tools {
+    animation: tools-in 0.15s var(--ui-out);
+    transform-origin: top right;
+  }
+}
+@keyframes tools-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+#undo-context {display:none}
+@media(max-width:599px){
+ body:not([data-studio]) header .commands #extra-tools #undo-context{display:flex}
+ body[data-studio] #extra-tools #undo-context{display:none}
+}
+#restore [data-act="uniso"],#restore [data-act="tool-select"]{color:var(--mint);min-height:44px;background:#132e31;border:1px solid #448681}
+
+@media (max-width:760px) and (orientation:portrait) {
+ .mobile-build:not(.detail,[data-lesson]) #restore:has([data-act="tool-select"]){
+   top:auto;bottom:calc(74px + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%);width:max-content
+ }
+}
+
+body header nav button[aria-current=page],
+body :is(#studies,#imaging) nav.primary-switch button[aria-current=page] {
+  color:#c7fff6!important;background:#174743!important;
+  box-shadow:inset 0 -3px #73efda!important;font-weight:700;
+}
+body header nav button.active::before{display:none}
+body :is(#studies,#imaging) nav.primary-switch {
+  position:static;transform:none;display:grid;grid-template-columns:1fr 1fr 1.4fr .85fr;
+  width:100%;max-width:536px;margin:auto;gap:0;padding:0;
+  border:0;border-radius:12px;background:#101923;
+}
+body :is(#studies,#imaging) nav.primary-switch button {
+  display:block;min-width:0;min-height:44px;margin:0;padding:0;
+  border:0;border-radius:10px;line-height:1.1;font-size:clamp(12px,3.4vw,16px);
+  text-align:center;background:transparent;color:#dae6f1;
+}
+body #studies .study-head h2{display:none}
+body #studies .study-head {padding:4px;gap:3px}
+body #studies .study-head button[data-study=close]{padding:0 5px;min-height:44px}
+body #imaging>.im-head:has(.primary-switch){
+  display:flex;flex-wrap:wrap;gap:3px;padding-bottom:3px;
+}
+body #imaging>.im-head .primary-switch {flex:1 1 210px}
+body #imaging>.im-head #im-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body #imaging>.im-head #im-close{order:1;padding:0 6px}
+body #imaging>.im-head :is(#im-body,#im-back){order:2;margin:0}
+@media(max-width:360px){
+  body :is(#studies,#imaging) nav.primary-switch button{font-size:11px}
+}
+body:has(:is(#studies,#imaging)[open]) header nav{visibility:hidden}
+body #imaging>.im-head:has(#im-back:not([hidden])) #im-title{
+ position:static;width:auto;height:auto;clip-path:none;order:2;font-size:14px;
+}
+body #imaging>.im-head:has(#im-back:not([hidden])) .primary-switch{flex-basis:calc(100% - 80px);max-width:none}
+body #imaging>.im-head #im-back{order:3}
+body #imaging>.im-head #im-body{order:4}
+body.mobile-build header nav[aria-label] button{min-height:44px}
+body #studies .study-head button[data-study=close],
+body #imaging>.im-head #im-close{
+  flex:0 0 auto;white-space:nowrap;font-size:14px;min-width:48px;min-height:44px;padding-inline:4px
+}
+body #studies .study-head nav.primary-switch {min-width:0;flex:1}
+body #studies .study-head nav.primary-switch button{min-width:44px}
+@media(max-width:360px){
+  body #studies .study-head nav.primary-switch{grid-template-columns:1fr 1fr 1.34fr 44px}
+}
+
+/* A destination is discrete. Don't fade the previous tab through the incoming header. */
+body header nav[aria-label] button,
+body :is(#studies,#imaging) nav.primary-switch button {
+  transition-property: scale !important;
+}
+body :is(#studies,#imaging):not([open]) nav.primary-switch {visibility:hidden}
+body.mobile-build :is(#studies,#imaging)[open] {animation:none!important;transform:none!important;max-height:calc(100dvh - var(--tabs-y,6px) - 52px - env(safe-area-inset-bottom));margin-block-start:calc(var(--tabs-y,6px) + 50px);margin-block-end:auto}
+body.mobile-build :is(#studies,#imaging) nav.primary-switch{
+ position:fixed!important;top:var(--tabs-y,6px);left:var(--tabs-x);width:var(--tabs-w);max-width:none;
+ grid-template-columns:var(--tabs-cols)!important;z-index:12;margin:0;transform:none
+}
+body.mobile-build #studies .study-head button[data-study=close], body.mobile-build #imaging>.im-head #im-close {
+ position:fixed;top:var(--tabs-y,6px);left:calc(var(--tabs-x) + var(--tabs-w));width:44px;min-width:44px;height:44px;z-index:13;font:26px/1 system-ui;padding:0;background:none;border:0
+}
+body.mobile-build #studies .study-head{min-height:0;height:0;padding:0;border:0}
+body.mobile-build #imaging>.im-head:has(.primary-switch){min-height:0;padding:0;overflow:visible}
+body.mobile-build #imaging>.im-head :is(#im-body,#im-back):not([hidden]){margin:4px 8px}
+#extra-tools .drag-speed{display:flex;align-items:center;gap:8px;padding:6px;font-size:14px;white-space:nowrap}
+.drag-speed select{min-height:44px}
+@media(min-width:761px){#extra-tools .drag-speed{display:none}}
+body.mobile-build:has(:is(#studies,#imaging)[open]) > header .commands{visibility:hidden}
+body.mobile-build #studies .study-head button[data-study=close],body.mobile-build #imaging>.im-head #im-close{background:#101923;border-radius:12px}
+#studies .drag-speed{display:flex;justify-content:space-between;align-items:center;margin:8px auto}
+
+body.mobile-build :is(#studies,#imaging)[open]{
+ min-height:0!important;
+ max-height:calc(100dvh - var(--tabs-y,6px) - 52px - env(safe-area-inset-bottom))!important
+}
+
+/* Keep Imaging actions inside the scrollport, even with no backdrop. */
+body.mobile-build #imaging[open]{margin:0 auto auto!important;max-height:100dvh!important;height:100dvh;border-radius:0}
+body.mobile-build #imaging[open]>.im-head{display:flex;flex-wrap:wrap;position:sticky;top:0;z-index:18;background:#101923;padding:0;row-gap:0;overflow:visible}
+#imaging .image-nav{width:100%;flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:var(--tabs-y,6px) 0 5px;box-sizing:border-box}
+body.mobile-build #imaging[open] .image-nav nav.primary-switch{position:static!important;flex:0 1 var(--tabs-w);width:var(--tabs-w);max-width:calc(100% - 46px);margin-left:clamp(0px,calc(100% - var(--tabs-w) - 46px),44px);padding:0}
+body.mobile-build #imaging[open] .image-nav #im-close{position:static;flex:none;display:block}
+body.mobile-build #imaging[open]>.im-head #im-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#systems #neuro-studies .views,#systems .global-systems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#systems #neuro-studies .views button,#systems .global-systems button,#systems .layername span{white-space:normal!important;overflow-wrap:anywhere;height:auto!important;max-height:none;line-height:1.25;text-overflow:clip;min-height:44px}
+body.large-ui #systems #neuro-studies .views{grid-template-columns:1fr}
+#systems #neuro-studies summary{min-height:44px;white-space:normal;line-height:1.3}
+#studies .cutaways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+#studies .cutaways button{white-space:normal;min-height:44px;overflow-wrap:anywhere}
+#studies .cutaways button[aria-pressed=true]{background:#164542;border-color:#7fe2d1;color:#dffff9}
+#brain-atlas .ba-match{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ffe4a8;min-height:34px}
+#brain-atlas .ba-match button,#brain-atlas #ba-return{color:#86e6d7;min-height:44px;flex:none}
+#brain-atlas #ba-return{width:100%;margin-bottom:5px}
+body.mobile-build #imaging[open]>.im-head>.image-nav nav.primary-switch{flex-basis:var(--tabs-w);max-width:calc(100% - 46px)}
+#systems #neuro-studies button{scroll-margin-block:74px 14px}
+#brain-atlas #ba-full{width:100%}
+#brain-atlas #ba-return{white-space:normal}
+#brain-atlas #ba-mri .ba-match button{padding-inline:7px}
+#brain-atlas #ba-mri .ba-match strong{line-height:1.18}
+@media(max-height:460px) and (orientation:landscape){
+ #brain-atlas #ba-mri .ba-match{font-size:14px}
+ #studies #work:has(.cutaways) h3{display:none}
+ #studies #work .cutaways{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #studies #work .cutaways button{padding-inline:3px;font-size:14px}
+}
+#studies #work:has(.cutaways) #tissue{box-shadow:none}
+@media(orientation:landscape) and (max-height:460px){
+ #brain-atlas[data-view="1"] #ba-mri{padding-top:0;gap:3px}
+ #brain-atlas[data-view="1"] #ba-mri #ba-location{font-size:1rem;line-height:1.12}
+ #brain-atlas[data-view="1"] #ba-mri .ba-match{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #brain-atlas #ba-view{font-size:15px}
+}
+
+/* Mirror the underlying header track inside native modal top layers. */
+body.mobile-build header nav[aria-label],body.mobile-build :is(#imaging,#studies) nav.primary-switch{
+  background:#101923!important;border-color:transparent!important;border-radius:12px;box-shadow:none!important;
+}
+body.mobile-build header nav[aria-label] button,body.mobile-build :is(#imaging,#studies) nav.primary-switch button{
+  font-family:inherit!important;letter-spacing:-.018em!important;line-height:1.08!important;
+  height:44px;min-height:44px;border-radius:11px!important;box-sizing:border-box;
+  padding:0 1px!important;border:0!important;margin:0!important;
+}
+body.mobile-build :is(#imaging,#studies) nav.primary-switch button{font-size:var(--tab-type,13px)!important}
+body.mobile-build :is(header nav[aria-label],#imaging nav.primary-switch,#studies nav.primary-switch) button:not([aria-current=page]){
+  color:#c2cdd9!important;font-weight:560!important;background:transparent!important;box-shadow:none!important
+}
+body.mobile-build :is(header nav,#imaging nav.primary-switch,#studies nav.primary-switch) button:focus-visible{
+  outline:2px solid #ffdd91;outline-offset:-3px
+}
+body.mobile-build #imaging[open]{border:0}
+body.mobile-build #imaging[open]>.im-head>.image-nav{justify-content:flex-start;padding-left:calc(var(--tabs-x) - 50vw + 50%);box-sizing:border-box}
+body.mobile-build #imaging[open]>.im-head>.image-nav nav.primary-switch{margin:0!important;max-width:calc(100% - 44px)}
+body.mobile-build #imaging[open]>.im-head>.image-nav #im-close,body.mobile-build #studies .study-head button[data-study=close]{width:44px;height:44px;color:#e2eaf4;outline-offset:-3px}
+#systems .layername img{object-fit:contain;width:38px;height:46px}
+#studies #work .micro-layout #tissue canvas{display:block;height:clamp(140px,25dvh,288px);width:100%;object-fit:contain}
+@media (orientation:landscape) and (max-height:460px){
+ #studies #work .micro-layout #tissue canvas{height:clamp(94px,34dvh,148px)}
+}
+

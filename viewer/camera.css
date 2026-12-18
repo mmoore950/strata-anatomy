@@ -1,0 +1,139 @@
+
+body.mobile-build #stage .corner {gap:6px;top:3px;left:7px}
+body.mobile-build #nerve-bar {display:flex;align-items:center;gap:6px;top:3px;right:7px}
+body.mobile-build #stage :is(#mobile-menu,#face-front,#choose-views){
+ min-height:44px; min-width:44px; font-size:14px; padding:6px 10px; border-radius:12px;
+ background:#151e29f5;color:#eef5fc;border:1px solid #ffffff30;font-weight:600;gap:5px
+}
+body.mobile-build #stage #mobile-menu span {display:inline}
+body.mobile-build #stage #mobile-menu svg {color:var(--mint);width:17px}
+body.mobile-build #stage #choose-views svg {width:15px}
+body.mobile-build #stage :is(#mobile-menu,#face-front,#choose-views):active{background:#244440}
+body.mobile-build:not([data-studio]):is([data-motion=""],:not([data-motion])) #stage :is(#open-systems,#mode-reset){display:none}
+body.mobile-build:is([data-studio],[data-motion]:not([data-motion=""])) #stage #mobile-menu{display:none}
+body.mobile-build[data-lesson] #stage #face-front {display:none}
+body.mobile-build #stage .zoom button {min-width:44px;min-height:44px}
+body.mobile-build #systems :is(.contents,.toggle,[data-act="sliders"],.fit-layers){min-height:44px;min-width:44px}
+body.mobile-build #systems [data-act="sliders"]{font-size:13px;color:var(--mint);padding:5px}
+body.mobile-build #systems .heading {flex-wrap:wrap;height:auto;gap:3px}
+body.mobile-build #systems .heading h3{margin-right:auto}
+body.mobile-build #left .search input{min-height:44px}
+body.mobile-build #left .search {min-height:46px}
+body.mobile-build #left .search [data-act=clear] {min-width:44px;min-height:44px}
+body.mobile-build #systems .layer {grid-template-columns:minmax(0,1fr) 44px 44px}
+body.mobile-build #systems .fade {grid-column:1/-1}
+body.mobile-build .camera-panel{background:#111b27;color:#edf4fe;max-height:88dvh;overflow:auto;width:min(92vw,380px);border:1px solid #3a4758;border-radius:20px;padding:15px}
+.camera-panel::backdrop{background:#02060aa8}
+.camera-panel>div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.camera-panel p {font-size:15px;line-height:1.35;color:#c7d4e1;margin:12px 0}
+.camera-panel h2{font-size:20px;margin:0}
+.camera-panel button {min-width:44px;min-height:44px;padding:9px 12px;border-radius:11px;background:#1c2938;color:#e8f2ff;border:1px solid #3a4758;font-size:16px}
+.camera-panel button:focus-visible {outline:2px solid var(--mint)}
+#camera-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#camera-grid button{display:grid;gap:2px}
+#camera-grid small{color:#c3d0e0;font-size:14px}
+#camera-grid [aria-pressed=true]{color:var(--mint);border-color:#69d6c4;background:#183938}
+.camera-panel :is(#reset-atlas,#reset-confirm){color:#ffb8ae}
+#reset-atlas{width:100%}
+#system-sheet.paths-only :is(#system-hint,#core-layers,#more-layers,#system-browse){display:none}
+@media(max-width:360px){body.mobile-build #stage :is(#mobile-menu,#face-front,#choose-views){padding-inline:8px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){body:not(.calm) .camera-panel[open]{animation:rise-in .14s ease-out}}
+
+body.mobile-build #female-tap-settings {min-height:44px;width:100%;color:var(--mint)}
+#system-sheet.paths-only .popup-heading :is(h2,button) {font-size:15px}
+#system-sheet.paths-only #nerve-close {white-space:normal;min-width:96px}
+body.mobile-build #stage #mobile-menu svg {display:none}
+body.mobile-build #stage :is(#mobile-menu,#face-front){padding-inline:7px}
+body.mobile-build #stage .corner {gap:4px}
+body.mobile-build #result-list .shortcut {min-height:44px;margin-block:3px}
+body.mobile-build #systems :is(.views button,select){min-height:44px}
+body.mobile-build #systems .fade input {min-height:44px;accent-color:var(--mint)}
+body.mobile-build #systems .fade {align-items:center}
+body.mobile-build #stage #choose-views {gap:3px}
+body.mobile-build.overlay-on #stage #mobile-menu{border-color:#eabd58;color:#ffdc91}
+body.mobile-build .camera-panel::backdrop {background:#02060a8c}
+body.mobile-build .camera-panel #reset-atlas {margin-top:8px;border-color:#875e5a}
+body.mobile-build #imaging #im-close {min-width:44px;min-height:44px}
+@media(max-width:360px),(max-height:440px) and (max-width:680px) {
+ body.mobile-build #stage :is(#mobile-menu,#face-front,#choose-views) {font-size:13px;padding-inline:5px}
+ body.mobile-build #stage #choose-views svg{display:none}
+ body.mobile-build #stage .corner{left:3px;gap:3px}
+}
+@media (max-height:410px) and (max-width:530px) and (orientation:landscape) {
+ body.mobile-build #stage #face-front {position:absolute;left:0;top:46px}
+}
+
+body.mobile-build:not([data-studio]) #stage #mode-reset {display:none}
+body.mobile-build #systems .views {display:grid;grid-template-columns:1fr 1fr}
+body.mobile-build #systems .views button {padding-inline:4px;min-width:0}
+body.mobile-build #systems .heading button[aria-pressed=true]{background:#1e4444;color:#90f4e4}
+body.mobile-build #systems .layer-guide {line-height:1.35;font-size:13px}
+body.mobile-build #systems .heading {justify-content:space-between}
+body.mobile-build #systems #jump {font-size:16px}
+body.mobile-build #dock:not(.player) button{min-width:44px;min-height:44px}
+@media(max-height:440px) and (max-width:610px) and (orientation:landscape) {
+ body.mobile-build #dock:not(.player){gap:0;padding:1px;max-width:100%}
+ body.mobile-build #dock:not(.player) button {padding:2px 4px}
+ body.mobile-build #dock:not(.player) button svg {display:none}
+}
+@media(max-height:440px) and (max-width:530px) and (orientation:landscape){
+ body.mobile-build #dock:not(.player) button {font-size:0;gap:0}
+ body.mobile-build #dock:not(.player) button svg{display:block; width:18px}
+}
+
+@media(max-width:760px){
+/* Let the existing wire positioner measure the complete tap target. */
+body.mobile-build #stage #tag {min-width:44px;min-height:44px}
+body.mobile-build #stage #tag:before {content:none}
+
+}
+
+/* Keep the short saved-set heading on whole words at iOS accessibility sizes. */
+body.mobile-build.large-ui #study-scroll #set-shelf > h3 {
+  -webkit-hyphens: none;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+body.mobile-build #stage #face-front {white-space:nowrap;gap:4px;align-items:center}
+body.mobile-build #stage #face-front svg {display:block;width:17px;height:17px}
+@media(max-height:410px) and (max-width:530px) and (orientation:landscape){
+ body.mobile-build #stage #face-front {position:static}
+ body.mobile-build {--right:min(260px,calc(100vw - 262px))}
+ body.mobile-build #stage #choose-views {position:static}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.mobile-build:not(.calm) :is(#nerve-bar,#imaging) button{
+   transition:transform .12s ease-out,background-color .15s ease-out,border-color .15s ease-out
+ }
+ body.mobile-build:not(.calm) :is(#nerve-bar,#imaging) button:active:not(:disabled){
+    transform:scale(.965);background-color:#24504f
+ }
+ body.mobile-build:not(.calm) #imaging :is(#im-tools,#im-controls,#im-pick,#im-follow):not([hidden]){
+   animation:strata-in .16s ease-out
+ }
+ @keyframes strata-in{from{opacity:.38;translate:0 4px}to{opacity:1;translate:0 0}}
+}
+#imaging #im-follow{min-height:44px;text-align:left;color:#ffdc88;border:1px solid #806130;background:#29251d;padding:7px 11px;font-size:14px;white-space:normal}
+#imaging:not(.im-many) .im-scrub output {font-size:16px;font-weight:600}
+#imaging .im-scrub input:active+output{color:#68efd9}
+#imaging .im-scrub input{min-height:44px;touch-action:pan-y}
+#imaging #im-near button:focus-visible {outline:2px solid #90cafa}
+
+#imaging.im-wide #im-region {white-space:normal;overflow-wrap:anywhere}
+
+body.mobile-build #stage #coach {top:52px}
+body.mobile-build #stage #coach button{min-width:44px;min-height:44px}
+
+body.mobile-build #stage #tag {font-size:12px}
+body.mobile-build.large-ui #stage #tag {font-size:14px}
+@media(max-width:430px){
+ body.mobile-build.menu #stage :is(#nerve-bar,.zoom){visibility:hidden}
+}
+@media(max-width:520px) and (orientation:landscape) {
+ body.mobile-build:not(.moving) .identity .meta{white-space:normal;display:block}
+ body.mobile-build:not(.moving) .identity .meta b{display:inline}
+}
+
+body.mobile-build:is([data-studio],[data-motion]:not([data-motion=''])) #stage #face-front{display:inline-flex;position:static}

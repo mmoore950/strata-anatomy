@@ -1,0 +1,10 @@
+node_modules/
+configured/
+rebuilt/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.mobileprovision
+*.p12
+*.p8
+.env*

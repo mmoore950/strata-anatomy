@@ -1,0 +1,187 @@
+
+#studies #tissue-layers>div{display:grid;grid-template-columns:1fr 75px;gap:6px;margin-block:5px}
+#studies #tissue-layers [aria-pressed=true]{border:2px solid #67edd6;color:#a4fff1;background:#113336}
+#studies #work #tissue-layers button{min-width:0;white-space:normal;min-height:44px}
+#selection-name{display:block;color:#f8de9f;margin:7px 0}
+#tissue canvas{max-height:32dvh;object-fit:contain}
+#tissue canvas:focus-visible{outline:2px solid #fff}
+body:is([data-lesson=cycle],[data-lesson=joint]) #stage :is(#dock,#restore,#inspector,#tag,.corner,.zoom,#coach){display:none!important}
+body[data-lesson=region] #stage :is(#restore,#dock,#coach){display:none!important}
+body:is([data-lesson=cycle],[data-lesson=joint],[data-lesson=region]) #stage #study-bar:not([hidden]){
+ position:absolute;bottom:max(5px,env(safe-area-inset-bottom));top:auto;left:50%;transform:translateX(-50%);right:auto;
+ width:min(96%,530px);max-width:none;min-height:0;max-height:48%;overflow:auto;
+ border:1px solid #334450;background:#111c29f9;box-sizing:border-box;font-size:14px;gap:6px;padding:6px 9px;align-items:center
+}
+body:is([data-lesson=joint],[data-lesson=region]) #study-bar>div{flex:1;min-width:0}
+body:is([data-lesson=joint],[data-lesson=region]) #study-bar span{display:block;margin-top:4px;color:#94f3df}
+body:is([data-lesson=cycle],[data-lesson=joint],[data-lesson=region]) #study-bar :is(select,button){min-height:44px;min-width:44px;white-space:normal;padding:4px 8px;font-size:inherit}
+body[data-lesson=cycle] #stage #study-bar:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:clamp(224px,33%,285px)}
+.cycle-head,.cycle-controls{display:flex;align-items:center;gap:3px}
+.cycle-head strong{margin-right:auto;font-size:1.12em}
+#study-bar .cycle-head button{color:#8df4e0}
+.cycle-card{display:grid;grid-template-columns:36% 1fr;gap:9px;align-items:center;overflow:auto;min-height:0;text-align:left}
+.cycle-card small{display:block;color:#9db1c6;font-size:.9em}
+#study-bar .cycle-card #cycle-name{display:block;color:#fce0aa;font-size:1.04em;max-width:none;white-space:normal}
+.cycle-card #why{margin:3px 0;font-size:inherit;line-height:1.35}
+.cycle-card #diagram svg{display:block;width:100%}
+#study-bar .cycle-controls #cycle-time{flex:1;min-width:30px;width:40px;min-height:44px;accent-color:#70ebd6}
+#study-bar #cycle-play{background:#69e7d4;color:#142530;border-radius:50%;width:44px;height:44px;padding:2px}
+#cycle-play svg{width:38px;height:30px}
+#study-bar .cycle-controls :is(#previous-phase,#next-phase){font-size:26px}
+#study-bar .cycle-controls #pace{flex:0 0 62px;width:62px;min-width:62px;padding-inline:3px;color:inherit;background:#243448}
+body[data-lesson=cycle] #explanation{margin:auto;max-width:min(530px,94vw);width:94vw;max-height:82dvh;overflow:auto;box-sizing:border-box;color:#e6edf6;background:#111c29;border:1px solid #425264;border-radius:16px;text-align:left;font-size:16px;padding:16px;line-height:1.55}
+#explanation::backdrop{background:#040910d9}
+body[data-lesson=cycle] #explanation button{background:#203744;color:#7ce9dc;border-radius:9px;padding:8px 12px;margin:3px}
+body[data-lesson=cycle] #explanation p{font-size:inherit;color:#caddf2}
+body[data-lesson=cycle] #explanation a{color:#93e5ff}
+#explanation #close-lesson{position:sticky;top:0}
+body.large-ui[data-lesson] #stage #study-bar:not([hidden]){font-size:16px}
+@media(orientation:landscape) and (max-height:540px){
+ body:is([data-lesson=cycle],[data-lesson=joint],[data-lesson=region]) #stage #study-bar:not([hidden]){left:auto;right:5px;transform:none;bottom:4px;width:min(51%,350px);max-height:calc(100% - 10px);height:auto}
+ body[data-lesson=cycle] #stage #study-bar:not([hidden]){height:calc(100% - 10px);padding:4px}
+ body[data-lesson=cycle] #stage #nerve-bar{left:5px;right:auto}
+ body:is([data-lesson=joint],[data-lesson=region]) #stage #study-bar:not([hidden]){flex-wrap:wrap}
+ body:is([data-lesson=joint],[data-lesson=region]) #study-bar>div{flex-basis:100%}
+ #study-bar .cycle-controls{display:grid;grid-template-columns:auto auto auto 1fr;gap:0}
+ #study-bar .cycle-controls #cycle-time{width:100%;grid-row:1;grid-column:1/-1;min-height:30px}
+ .micro-layout{display:grid;grid-template-columns:42% 1fr;gap:10px}
+ .micro-layout #tissue{position:sticky;top:0;align-self:start}
+}
+@media(max-width:375px){
+ .cycle-card{grid-template-columns:32% 1fr;gap:5px}
+ #study-bar .cycle-card #why{font-size:.93em}
+ body[data-lesson=cycle] #stage #study-bar:not([hidden]){height:48%}
+}
+
+
+body.mobile-build:is([data-lesson=cycle],[data-lesson=joint]) #right,
+body.mobile-build[data-lesson=cycle] #wire,
+body.mobile-build[data-lesson=region] #restore{display:none!important}
+body.mobile-build:is([data-lesson=cycle],[data-lesson=joint]) #stage{right:0!important;bottom:0!important}
+#study-bar #diagram svg,#study-bar #big-diagram svg{display:block;width:100%!important;height:auto!important;max-height:184px}
+#study-bar #cycle-play svg{width:36px!important;height:27px!important}
+body[data-lesson=cycle] #open-studies{border-color:#6be3cc;background:#183537;color:#95ffe3}
+body[data-lesson=cycle] [data-act=explore]{background:none!important;border-color:transparent!important;color:inherit!important}
+@media (orientation:landscape) and (max-height:540px){
+ #study-bar .cycle-card{align-items:start;font-size:13px}
+ #study-bar .cycle-card #diagram{position:sticky;top:4px}
+ #study-bar .cycle-controls #cycle-time{min-height:38px}
+ body.mobile-build[data-lesson=joint] #stage #nerve-bar{left:5px;right:auto}
+}
+
+body.mobile-build:is([data-lesson=cycle],[data-lesson=region],[data-lesson=joint]) [data-act=undo]{visibility:hidden}
+body.mobile-build:is([data-lesson=cycle],[data-lesson=region],[data-lesson=joint]) #open-studies[aria-current]{background:#183d40;color:#abfff5}
+body.mobile-build:is([data-lesson=cycle],[data-lesson=region],[data-lesson=joint]) nav [data-act=explore]{box-shadow:none!important;border:none!important;background:transparent!important}
+#study-bar .cycle-card:focus-visible{outline:2px solid #92ffe5}
+body.mobile-build:is([data-lesson=joint],[data-lesson=region]) #study-bar b{font-size:1em;display:block}
+body.mobile-build:is([data-lesson=joint],[data-lesson=region]) #study-bar>div{overflow-wrap:anywhere}
+body.mobile-build[data-lesson] body[data-lesson=cycle] #explanation button{min-height:44px}
+@media(orientation:landscape) and (max-height:540px){
+ body.mobile-build[data-lesson=cycle] #stage #study-bar:not([hidden]){width:min(54%,380px)}
+ #study-bar .cycle-controls #cycle-time {min-height:44px}
+}
+
+#studies #tissue-layers button:first-child:before{content:"";display:inline-block;width:13px;height:13px;background:var(--tissue-color);border:1px solid #fff9;border-radius:4px;margin-right:6px;vertical-align:middle}
+#studies #selection-name{color:#a4fff1}
+body[data-lesson=joint] #joint-view{display:block;font-size:.93em;color:#c6d6e5}
+body[data-lesson=joint] #wire{pointer-events:none}
+body[data-lesson=joint] #wire path{stroke:#75ffe8;stroke-width:2;filter:drop-shadow(0 1px 2px #000)}
+body[data-lesson=joint] #wire circle{fill:#0d262a;stroke:#78ffea;stroke-width:2}
+body[data-lesson=region] #study-bar #region-parts{margin-top:5px;max-width:100%;width:100%;min-width:0;color:#ebf4ff;background:#243448;border-radius:8px;text-overflow:ellipsis}
+body[data-lesson=region] #stage #inspector{display:none!important}
+@media(orientation:portrait){
+ #studies .micro-layout #tissue{position:sticky;top:0;background:#101722;z-index:1;border-radius:12px}
+ #studies .micro-layout #tissue canvas{height:clamp(106px,20dvh,212px);object-fit:contain}
+ #studies .micro-layout button{scroll-margin-top:clamp(110px,23dvh,218px)}
+}
+#studies #work #tissue-layers button:first-child{flex-direction:row;gap:4px}
+#studies #work #tissue-layers button:first-child:before{flex:none}
+
+
+#studies .organ-menu{padding:0;margin:10px 0 14px}
+#studies .organ-menu h3{margin:6px 0 8px}
+#studies .organ-menu button{min-height:44px;padding:8px 9px;white-space:normal;overflow-wrap:normal}
+#studies .organ-menu b::before{content:"";display:inline-block;border:5px solid transparent;border-left:8px solid #7aeedc;border-right:none;margin-right:7px}
+#studies .organ-menu button:active{background:#144948}
+body[data-lesson=cycle] #layer-status,#study-bar .cycle-controls[hidden]{display:none!important}
+#study-bar[aria-busy=true] .cycle-controls{opacity:.4}
+#study-bar #cycle-retry{width:100%;border:1px solid #f2c778;color:#ffe4a4}
+#study-bar .cycle-card #cycle-status{display:inline;color:#9cf8e8;font:inherit;margin:0}
+@media(max-width:355px){#studies .organ-menu button{padding:7px 3px}#studies .organ-menu b::before{margin-right:4px}}
+
+#studies #tissue #selection-name{margin:0;padding:6px 9px;line-height:1.25;overflow-wrap:anywhere;text-align:center;color:#a3f6e6}
+@media (orientation:portrait){
+ #studies .micro-layout #tissue{box-shadow:0 -20px 0 0 #101722;border-radius:0 0 10px 10px}
+ #studies .micro-layout button{scroll-margin-top:clamp(155px,29dvh,280px)}
+}
+
+#study-bar #cycle-cue {
+ display:block;color:#89e9d5;font-weight:650;line-height:1.25;margin-block:3px;
+}
+#study-bar .cycle-head {flex-wrap:wrap}
+#study-bar .cycle-head strong {min-width:0}
+#study-bar .cycle-card {scrollbar-width:thin;}
+@media(max-height:390px) and (orientation:landscape){
+ #study-bar .cycle-head {column-gap:2px;}
+ #study-bar .cycle-head button {padding-inline:5px;}
+}
+
+/* Organ lesson controls and swipeable reading sheet. */
+body[data-lesson=cycle] #stage #study-bar:not([hidden]){
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  height:clamp(254px,37%,322px)
+}
+.cycle-grip{display:block;width:28px;height:3px;border-radius:5px;background:#9db7c1;margin:0 auto 3px}
+#study-bar #explain,#explanation #close-lesson{touch-action:none}
+#study-bar #explain{background:#203744;color:#a3f2e6;transform:translateY(var(--sheet-pull,0px))}
+body[data-lesson=cycle] #explanation{margin:auto auto 0;width:min(610px,100vw);max-width:100vw;max-height:85dvh;border-radius:19px 19px 0 0;padding:0;overflow:hidden;transform:translateY(var(--sheet-pull,0px))}
+body[data-lesson=cycle] #explanation[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+body[data-lesson=cycle] #explanation #close-lesson{position:static;margin:0;padding-top:8px;min-height:44px;border-radius:0}
+#cycle-sheet-scroll{overflow:auto;padding:12px 16px max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.cycle-picker{display:grid;gap:3px;margin:8px 0}
+.cycle-picker select{max-width:100%;min-width:0;color:inherit;background:#243448}
+#big-diagram svg{display:block;width:min(100%,275px);margin:auto}
+body[data-lesson=cycle] #choose-views,body[data-lesson=cycle] #face-front{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.calm) #explanation[open]{animation:cycle-sheet-in 185ms ease-out}
+  @keyframes cycle-sheet-in{from{opacity:.6;transform:translateY(20px)}}
+}
+@media (orientation:landscape) and (max-height:540px){
+  body[data-lesson=cycle] #stage #study-bar:not([hidden]){height:calc(100% - 10px)}
+  #study-bar .cycle-head{line-height:1.2}
+}
+.glossary-actions{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#browse .glossary-actions button,#glossary-filter{min-height:44px}
+#glossary-filter{width:100%;margin:5px 0;color:inherit;background:#1b2735;border:1px solid #62788e;border-radius:7px;padding:0 8px;font-size:16px}
+#glossary-count{margin:4px 0}
+#glossary-results button{min-height:44px}
+
+.cycle-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body[data-lesson=cycle] #stage #study-bar:not([hidden]){align-items:stretch}
+#study-bar .cycle-head{position:relative;z-index:1}
+#study-bar .cycle-card{contain:paint;min-width:0}
+@media (orientation:landscape) and (max-height:540px){
+  #study-bar .cycle-head{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  #study-bar .cycle-head strong{grid-column:1/-1}
+  #study-bar .cycle-head #cycle-front{grid-row:2;grid-column:2}
+  #study-bar .cycle-head [data-study=stop]{grid-row:2;grid-column:1;justify-self:start}
+  #study-bar .cycle-controls{display:flex}
+  #study-bar .cycle-controls #cycle-time{min-width:30px;width:40px}
+  #study-bar .cycle-controls #pace{flex-basis:52px;min-width:52px;width:52px}
+}
+
+.cycle-sheet-phase{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:3px 9px}
+body[data-lesson=cycle] #explanation[open]{position:fixed;inset:auto 0 0;margin:0 auto;max-height:min(43dvh,400px);z-index:12;animation:none;transition:transform 180ms ease-out}
+body[data-lesson=cycle] #explanation[data-dragging]{transition:none}
+#cycle-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+#cycle-search-results button{text-align:left}
+#cycle-search-results small{grid-column:1/-1}
+#cycle-parts{min-height:44px;width:100%;padding:5px 9px;font-size:16px}
+#cycle-picked:not([hidden]){display:flex;align-items:center;gap:5px;justify-content:space-between;border-top:1px solid #ae894a;color:#ffcf75}
+#cycle-picked-name{min-width:0;overflow-wrap:anywhere}
+#study-bar:has(#cycle-picked:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto auto auto}
+@media (orientation:landscape) and (max-height:540px){
+ body[data-lesson=cycle] #explanation[open]{inset:auto 5px 0 auto;max-width:54vw;max-height:85dvh}
+}
+@media(prefers-reduced-motion:reduce){body[data-lesson=cycle] #explanation[open]{transition:none}}
+body.calm body[data-lesson=cycle] #explanation[open]{transition:none}

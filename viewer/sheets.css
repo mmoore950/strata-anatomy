@@ -1,0 +1,141 @@
+#lab-handle {
+  display: none;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .mobile-build {
+    --travel: 0.32;
+  }
+  .mobile-build[data-studio="pose"] {
+    --travel: 0.2;
+  }
+  @media (max-height: 735px) {
+    .mobile-build {
+      --travel: 0.2;
+    }
+    .mobile-build[data-studio="pose"] {
+      --travel: 0.12;
+    }
+  }
+  /* Leave the pelvis, feet and pose targets clear of the player. */
+  body.mobile-build[data-studio] {
+    --player-gap: 32px;
+  }
+  .mobile-build[data-studio].expanded:not(.sheet-active)
+    #stage
+    :is(#view, #grips, #labels) {
+    height: calc(100% - var(--player-gap));
+  }
+  body.mobile-build #lab {
+    padding-top: 19px;
+  }
+  body.mobile-build #lab-handle {
+    display: flex;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 24px;
+    border-radius: 0;
+    touch-action: none;
+  }
+  .mobile-build.detail #right {
+    pointer-events: auto;
+  }
+  .mobile-build.detail #handle {
+    top: 6px;
+  }
+  #lab-handle span {
+    width: 44px;
+    height: 4px;
+    border-radius: 4px;
+    background: #77828d;
+  }
+  :is(#lab-handle, #handle) {
+    cursor: grab;
+    user-select: none;
+  }
+  :is(#lab-handle, #handle):active {
+    cursor: grabbing;
+  }
+  :is(#lab-handle, #handle):active span,
+  .sheet-active :is(#lab-handle, #handle) span {
+    background: var(--mint);
+  }
+  /* Rescale the last projection while moving. Allocate the drawing buffer once at rest. */
+  .sheet-active #stage :is(#view, #grips) {
+    height: var(--view-origin);
+    transform-origin: center top;
+    transform: scale3d(var(--view-ratio), var(--view-ratio), 1);
+    pointer-events: none;
+  }
+  /* Tags, leaders and dock use screen coordinates from the resting
+     projection. Never composite them over a different camera frame. */
+  .sheet-active #stage :is(#tag, #wire, #labels, #hover),
+  .sheet-active:not(.moving) #stage #dock {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .sheet-active:is(.moving, [data-studio]) #stage .zoom {
+    opacity: var(--chrome);
+    pointer-events: none;
+  }
+  /* The Fit button stays in place as the rest of the camera rail folds away. */
+  .sheet-active:not(.moving):not([data-studio])
+    #stage
+    .zoom
+    > button:not([data-act="fit"]) {
+    overflow: hidden;
+    opacity: var(--chrome);
+    min-height: 0;
+    height: calc(var(--chrome) * 36px);
+    padding-block: 0;
+    margin-block: 0;
+    pointer-events: none;
+  }
+  .sheet-active.large-ui:not(.moving):not([data-studio])
+    #stage
+    .zoom
+    button:not([data-act="fit"]) {
+    height: calc(var(--chrome) * 48px);
+  }
+  .sheet-active:not(.moving):not([data-studio]) #stage .zoom hr {
+    height: calc(5px * var(--chrome));
+    margin: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.calm) :is(#lab-handle, #handle) span {
+    transition:
+      background-color 130ms,
+      scale 155ms var(--ui-out);
+  }
+  body:not(.calm) :is(#lab-handle, #handle):active span,
+  body.sheet-active:not(.calm) :is(#lab-handle, #handle) span {
+    scale: 1.15 1;
+  }
+  body:not(.calm)
+    :is(.zoom, #orientation, .corner, .commands, #restore)
+    button:enabled {
+    transition:
+      scale 115ms var(--ui-out),
+      background-color 115ms;
+  }
+  body:not(.calm)
+    :is(.zoom, #orientation, .corner, .commands, #restore)
+    button:enabled:active {
+    scale: 0.96;
+  }
+  body:not(.calm)
+    :is(.choose-side, .surface-modes, .tabs)
+    button:is(.chosen, .active) {
+    animation: sheet-choice 170ms var(--ui-out);
+  }
+}
+@keyframes sheet-choice {
+  from {
+    box-shadow: inset 0 0 0 40px #63e6cf21;
+  }
+  to {
+    box-shadow: inset 0 0 0 40px transparent;
+  }
+}
+

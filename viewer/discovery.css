@@ -1,0 +1,475 @@
+#study-scroll #work:has(#discover-nav) .part-search {
+  clear: both;
+  margin: 4px 0 8px;
+}
+#study-scroll #work:has(#discover-nav) > .set-heading {
+  min-height: 48px;
+}
+#study-scroll #work #discover-nav,
+#study-scroll #work .discovery-sides {
+  display: flex;
+  align-items: stretch;
+  background: #0d1620;
+  border-radius: 13px;
+  padding: 3px;
+  gap: 2px;
+  margin: 5px 0 10px;
+}
+#study-scroll #work #discover-nav button,
+#study-scroll #work .discovery-sides button {
+  flex: 1;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+  padding: 5px 0;
+  border-color: transparent;
+  background: transparent;
+  min-width: 0;
+  font-weight: 550;
+  color: var(--sub);
+  font-size: 0.96em;
+}
+#study-scroll #work #discover-nav button[aria-pressed="true"],
+#study-scroll #work .discovery-sides button[aria-pressed="true"] {
+  background: #233941;
+  color: #9ef0e2;
+  border-color: #427872;
+  box-shadow: 0 2px 6px #0003;
+}
+#discover-content {
+  clear: both;
+  min-width: 0;
+}
+#study-scroll #work .area-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(82px, 32%) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  background: radial-gradient(ellipse at 50% 45%, #233a48 0%, #111c28 75%);
+  padding: 6px;
+  border-radius: 17px;
+  max-width: 480px;
+  margin: auto;
+  border: 1px solid #ffffff12;
+}
+#study-scroll #work .area-map svg {
+  margin: auto;
+  width: 100%;
+  height: 276px;
+  overflow: visible;
+  max-width: 110px;
+  flex: none;
+  stroke: none;
+}
+#study-scroll #work .area-map g,
+#study-scroll #work .area-map rect {
+  cursor: pointer;
+}
+#study-scroll #work .area-map > div {
+  display: grid;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+#study-scroll #work .area-map button {
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px 1px;
+  font-weight: 500;
+  min-height: 44px;
+  font-size: 0.98em;
+  background: #243242;
+  border-color: #ffffff0f;
+}
+#study-scroll #work .area-map button:is(:hover, :focus-visible),
+#study-scroll #work .discovery-cards button:is(:hover, :focus-visible) {
+  background: #1a4545;
+  border-color: #68d4bf;
+  color: #aafcef;
+}
+#study-scroll #work button[data-discover="flip"],
+#study-scroll #work button[data-discover="clear"] {
+  background: none;
+  border-color: transparent;
+  color: var(--mint);
+  padding: 6px 4px;
+  width: auto;
+  margin: 0 auto;
+  align-items: center;
+}
+#study-scroll #work button[data-discover="explore"] {
+  background: #17383e;
+  color: #98f1e3;
+  border-color: #326f71;
+  padding: 8px 12px;
+  margin: 0 0 10px;
+}
+#study-scroll #work .discovery-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+#study-scroll #work .discovery-title strong {
+  font-size: 1.15em;
+  text-align: right;
+}
+#study-scroll #work .discovery-title button {
+  margin: 0;
+  padding: 5px 12px;
+  color: var(--mint);
+  width: auto;
+  flex: none;
+}
+#study-scroll #discover-content h3,
+#study-scroll #discover-all {
+  margin: 13px 0 8px;
+}
+#study-scroll #discover-content h3:first-child {
+  margin-top: 0;
+}
+.discovery-tip {
+  color: var(--sub);
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+.discovery-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#study-scroll #work .discovery-cards button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 10px;
+  background: #202e3e;
+  line-height: 1.3;
+  min-height: 60px;
+}
+#study-scroll #work .discovery-cards button small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.84em;
+}
+#study-scroll #work .discovery-cards button[aria-pressed="true"] {
+  color: #a0f1e4;
+  background: #19393d;
+  border-color: #418a84;
+}
+#study-scroll #work .discovery-facets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#study-scroll #work .discovery-facets button {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 9px;
+}
+#study-scroll #work:has(#discover-nav) #chosen-set {
+  margin-bottom: 10px;
+}
+#study-scroll #work:has(#discover-nav) #selected-parts .set-heading {
+  margin-bottom: 4px;
+}
+#study-scroll #work:has(#discover-nav) #selected-parts strong {
+  font-size: 0.95em;
+}
+#study-scroll #work:has(#discover-nav) #selected-parts [data-discover="save"] {
+  margin-left: auto;
+}
+#study-scroll #work .discovery-cards button:focus-visible,
+#study-scroll #work .area-map button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
+#study-scroll #work.searching #discover-nav {
+  display: none;
+}
+#study-scroll #work.searching button[data-discover="clear"] {
+  margin-left: 0;
+}
+@media (max-width: 365px) {
+  #study-scroll #work .area-map {
+    gap: 3px;
+    padding: 4px;
+    grid-template-columns: minmax(0, 1fr) 78px minmax(0, 1fr);
+  }
+  #study-scroll #work .area-map button {
+    font-size: 0.92em;
+  }
+  #study-scroll #work .discovery-cards button {
+    font-size: 0.96em;
+    padding: 8px 7px;
+  }
+}
+@media (max-height: 480px) {
+  #study-scroll #work:has(#discover-nav) > .set-heading {
+    min-height: 44px;
+  }
+  #study-scroll #work .area-map {
+    max-width: none;
+  }
+  #study-scroll #work #discover-nav {
+    margin: 2px 0 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.calm) #study-scroll #work [data-discover] {
+    transition:
+      background-color 0.16s,
+      color 0.16s,
+      transform 0.14s;
+  }
+  body:not(.calm) #study-scroll #work button[data-discover]:active {
+    transform: scale(0.97);
+  }
+}
+#studies:has(#selected-parts:empty) #set-actions {
+  display: none;
+}
+#study-scroll .part-search.discovery-filter {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 16px;
+}
+#study-scroll .discovery-filter #discover-all {
+  margin: 0;
+  line-height: 1.2;
+}
+#study-scroll #work:has(#discover-nav) .part-search:first-of-type {
+  padding: 0;
+}
+@media (max-width: 440px), (max-height: 490px) {
+  #studies:has(#set-actions) {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  #studies:has(#set-actions) .study-head {
+    padding: 5px 12px 2px;
+  }
+  #studies:has(#set-actions) .study-tabs {
+    padding-block: 3px;
+  }
+  #studies:has(#set-actions) #study-scroll {
+    padding-top: 2px;
+  }
+  #study-scroll #work:has(#discover-nav) > .set-heading {
+    min-height: 46px;
+  }
+}
+@media (max-height: 490px) {
+  #studies:has(#set-actions) .study-head {
+    position: absolute;
+    top: env(safe-area-inset-top);
+    right: env(safe-area-inset-right);
+    z-index: 2;
+    padding: 3px 6px;
+  }
+  #studies:has(#set-actions) .study-head > div {
+    display: none;
+  }
+  #studies:has(#set-actions) .study-tabs {
+    padding-right: 80px;
+  }
+  #study-scroll #work .area-map {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(44px, auto);
+    gap: 4px;
+    max-width: none;
+  }
+  #study-scroll #work .area-map > div {
+    display: contents;
+  }
+  #study-scroll #work .area-map svg,
+  #study-scroll #work button[data-discover="flip"] {
+    display: none;
+  }
+  #study-scroll #work .discovery-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #study-scroll #work:has(#discover-nav) > .set-heading {
+    float: left;
+    max-width: 36%;
+    margin-right: 6px;
+  }
+  #study-scroll #work:has(#discover-nav) > .set-heading:has(button) {
+    float: none;
+    max-width: none;
+  }
+  #study-scroll #work:has(#discover-nav) #selected-parts:not(:empty) {
+    clear: both;
+  }
+  #study-scroll #work:has(#discover-nav) #selected-parts:empty + .part-search {
+    clear: none;
+  }
+  #study-scroll #work:has(#discover-nav) #selected-parts:empty + .part-search input {
+    font-size: 15px;
+  }
+  #study-scroll #work #discover-nav {
+    clear: both;
+  }
+  #study-scroll #work .discovery-title {
+    float: left;
+    margin-right: 8px;
+    gap: 5px;
+  }
+  #study-scroll #work .discovery-title button {
+    padding-inline: 6px;
+  }
+  #study-scroll #work .discovery-sides {
+    margin-block: 1px 4px;
+  }
+  #study-scroll #work .discovery-tip {
+    clear: both;
+    font-size: 0.92em;
+    margin: 3px 0 6px;
+  }
+  #study-scroll #work .discovery-cards {
+    clear: both;
+  }
+}
+#study-scroll #work #group-context:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  color: #d9e9ef;
+  background: #152932;
+  border: 1px solid #39545f;
+  border-radius: 12px;
+  margin: 0 0 10px;
+  line-height: 1.4;
+  font-size: 0.94em;
+}
+#study-scroll #work #group-context small {
+  display: block;
+  margin-top: 2px;
+}
+#study-scroll #work #group-context button {
+  width: auto;
+  flex: 0 0 88px;
+  color: var(--mint);
+  padding: 6px 8px;
+  line-height: 1.25;
+  align-items: center;
+  text-align: center;
+}
+#study-scroll #work .area-map svg {
+  max-width: none;
+}
+#study-scroll #work .area-map svg rect {
+  touch-action: manipulation;
+}
+@media (max-height: 490px) {
+  #studies:has(#set-actions) .study-head h2 {
+    display: none;
+  }
+  #study-scroll #work:has(#discover-nav) #selected-parts:empty ~ #group-context:empty + .part-search {
+    clear: none;
+  }
+  #study-scroll #work:has(#discover-nav) #selected-parts:empty ~ #group-context:empty + .part-search input {
+    font-size: 15px;
+  }
+  #study-scroll #work:has(#discover-nav) #selected-parts:empty ~ #group-context:empty + .part-search {
+    margin-top: 2px;
+  }
+  #study-scroll #work:has(#discover-nav) > .set-heading:has(button) {
+    display: flex;
+    max-width: none;
+  }
+  #study-scroll #work .area-map {
+    padding: 3px;
+    gap: 3px;
+  }
+  #study-scroll #work #group-context:not(:empty) {
+    font-size: 0.91em;
+  }
+}
+#study-scroll #work:has(#discover-nav) #chosen-set {
+  max-height: 196px;
+}
+#study-scroll #work #selected-parts:empty,
+#study-scroll #work #group-context:empty {
+  display: none;
+}
+#study-scroll #work:has(#discover-nav) #selected-parts:not(:empty) + #group-context:not(:empty) {
+  scroll-margin: 4px;
+}
+@media (max-height: 490px) {
+  #study-scroll #work:has(#discover-nav) #chosen-set {
+    max-height: 94px;
+  }
+  #study-scroll #work:has(#discover-nav) #selected-parts:has(+ #group-context:not(:empty)) #chosen-set {
+    max-height: 94px;
+    margin-bottom: 3px;
+  }
+  #study-scroll #work #group-context:not(:empty) {
+    padding-block: 3px;
+  }
+  #study-scroll #work #group-context:not(:empty) button {
+    margin-block: 0;
+  }
+  #study-scroll #work:has(#discover-nav) > .set-heading {
+    max-width: 31%;
+    float: left;
+  }
+  #study-scroll #work .area-map {
+    padding: 1px;
+    gap: 2px;
+  }
+  #study-scroll #work:has(#discover-nav) #discover-nav {
+    margin: 1px 0 4px;
+  }
+}
+#studies #study-scroll:has(#work:is(.topic,.reviewing)) > [data-study=return],
+#studies #study-scroll #work.topic > :is(.set-heading,.part-search:not(.discovery-filter),#discover-nav),
+#studies #study-scroll #work:not(.reviewing) > :is(#back-topics,#selected-parts,#set-extra,#set-shelf),
+#studies #study-scroll #work.reviewing > :is(.set-heading,.part-search,#discover-nav,#discover-content,#set-results),
+#studies #study-scroll #work:not(.individual,.listParts) > :is(.discovery-filter,#set-results),
+#studies #study-scroll #work.topic > .discovery-filter,
+#studies #set-actions #review-parts[hidden]{display:none!important}
+#studies #study-scroll #work .topic-title h2{font-size:1.55em;margin:12px 0 4px;text-align:left}
+#studies #study-scroll #work .topic-title button,#studies #back-topics{background:none;color:#8feadb;border:0;padding:0 4px;min-height:44px}
+#studies #study-scroll #work.topic #discover-content .discovery-cards{display:grid;grid-template-columns:1fr;gap:8px}
+#studies #study-scroll #work.topic #discover-content .discovery-cards button{min-height:58px;padding:10px 14px}
+#studies #study-scroll #work [data-discover=individual]{width:100%;margin:14px 0}
+#studies #study-scroll #work.topic #discover-content p{margin:0 0 14px;color:#ccd8e6}
+#studies #set-actions .study-grid{display:flex;gap:8px}
+#studies #set-actions .study-grid button{flex:1;min-width:0}
+#studies #set-actions [data-study=walk]:enabled{background:#83e3ce;color:#082b29;font-weight:650}
+#studies #study-scroll #work.reviewing #chosen-set{max-height:none}
+body #studies:has(#set-actions) .study-head{position:static;width:auto;align-self:stretch}
+body #studies:has(#set-actions) .study-tabs{display:none}
+body #studies:has(#set-actions) #study-scroll > [data-study=return]{display:block;min-height:44px}
+body #studies #study-scroll #work:has(#discover-nav) > .set-heading{float:none;max-width:none}
+@media(max-height:490px){
+ body #studies #study-scroll #work.topic .topic-title{display:flex;gap:18px;align-items:center}
+ body #studies #study-scroll #work.topic .topic-title h2{margin:0;font-size:1.25em}
+ body #studies #study-scroll #work.topic #discover-content .discovery-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+body #studies #study-scroll #work.topic .topic-title button{width:auto;flex:0 0 auto}
+body #studies #study-scroll #work.topic .topic-title h2{min-width:0;overflow-wrap:anywhere}
+@media(hover:none){
+ body #studies #study-scroll #work .discovery-cards button[aria-pressed=false]:hover{background:#202d3c;border-color:#344151;color:#f3f6fa}
+}

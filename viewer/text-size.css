@@ -1,0 +1,93 @@
+#ios-body-metric{font:16px sans-serif;font:-apple-system-body;position:fixed;inset:0 auto auto 0;visibility:hidden;pointer-events:none;block-size:1em;inline-size:1em}
+#study-scroll #text-size{display:block;width:100%;min-height:48px;font-size:var(--button-size);margin-block:4px 12px;background:#202c37;border:1px solid var(--line);color:var(--fg);padding:8px;border-radius:9px}
+body.mobile-build :is(#more-tools,#inspector .actions button,#inspector .tabs button,#inspector .heading button,#inspector .wide,#lab button,#lab select,#lab input[type=range],#grips button,#left .credits,#left [data-act=help],#inspector footer button){min-height:44px;min-width:44px}
+body.mobile-build #grips button.handle{width:44px;height:44px}
+body.mobile-build.detail #handle{height:44px;top:0}
+body.mobile-build #lab-handle{height:44px;top:0;left:0;width:100%} body.mobile-build #transport button{min-height:44px}
+@media (orientation:portrait) and (max-width:760px){body.mobile-build[data-studio] #lab{padding-top:42px}}
+body.mobile-build #stage #tag:before{content:"";position:absolute;inset:-9px 0}
+body.mobile-build.large-ui #study-scroll :is(h2,h3,p,.quiz-choice,#reason,#answers button,#quiz-feedback), body.mobile-build.large-ui #right #inspector section :is(h5,p), body.mobile-build.large-ui #imaging :is(#im-fact,#im-hit,#im-note,summary), body.mobile-build.large-ui #lab #lab-scroll p {font-size:var(--reading-size);line-height:1.32;overflow-wrap:anywhere;white-space:normal}
+body.mobile-build.large-ui #study-scroll button{font-size:var(--button-size);white-space:normal;overflow-wrap:anywhere;line-height:1.28}
+body.mobile-build.large-ui #study-scroll #answers{display:grid;grid-template-columns:minmax(0,1fr)}
+body.mobile-build.large-ui #study-scroll .quiz-choice{height:auto;padding:12px}
+body.mobile-build.large-ui #im-info{flex-wrap:wrap}
+@media (orientation:landscape) and (max-height:530px){
+ body.mobile-build #inspector:has(.compact-play) footer{display:none}
+ body.mobile-build #inspector .actions .compact-play{display:inline-flex;flex:1}
+ body.mobile-build #inspector:has(.compact-play) .actions{padding-inline:6px;gap:4px}
+ body.mobile-build #inspector:has(.compact-play) .actions button{padding:4px 1px;font-size:12px;flex:1}
+ body.mobile-build #inspector:has(.compact-play) .actions svg{display:none}
+}
+
+body.mobile-build[data-studio] #stage #nerve-bar{left:6px;right:6px;justify-content:space-between;pointer-events:none}
+body.mobile-build[data-studio] #stage #nerve-bar button{pointer-events:auto}
+@media(max-height:410px) and (orientation:landscape){
+ body.mobile-build[data-studio] #stage #open-systems svg{display:none}
+ body.mobile-build[data-studio] #stage #open-systems{font-size:12px;padding:5px}
+
+ body.mobile-build[data-studio="pose"] #stage #transport{gap:1px;padding:2px}
+ body.mobile-build[data-studio="pose"] #stage #transport button{font-size:12px;padding-inline:5px}
+}
+
+ body.mobile-build #lab .meter > div:first-child {flex-wrap:wrap}
+ body.mobile-build #lab .meter b, body.mobile-build #lab .meter small, body.mobile-build #right .identity h2 {word-break:normal;hyphens:auto;overflow-wrap:break-word}
+ body.mobile-build.large-ui #study-scroll :is(h2,p,h3,.quiz-choice) {hyphens:auto;word-break:normal}
+ body.mobile-build #im-source {font-size:14px;min-width:0}
+ 
+/* Study notes is a separate dialog, outside the Study hub. */
+body.mobile-build #reader .guide-heading button {min-width:44px;min-height:44px}
+body.mobile-build.large-ui #reader {
+  --note-title:max(24px,calc(var(--reading-size) * 1.12));
+  padding-inline:clamp(10px,3vw,20px);
+  overflow-wrap:anywhere;
+}
+body.mobile-build.large-ui #reader :is(p,#reader-list b,#reader-content h3) {
+  font-size:var(--reading-size);
+  line-height:1.35;
+}
+body.mobile-build.large-ui #reader :is(#reader-summary,.reader-note,#reader-list small) {
+  font-size:max(16px,calc(var(--reading-size)*.85));
+  line-height:1.35;
+}
+body.mobile-build.large-ui #reader :is(button,input,select) {
+  font-size:var(--button-size);
+  min-height:48px;
+  max-width:100%;
+  height:auto;
+  white-space:normal;
+}
+body.mobile-build.large-ui #reader .guide-heading {padding-block:6px;gap:8px}
+body.mobile-build.large-ui #reader .guide-heading button {flex-shrink:0}
+body.mobile-build.large-ui #reader .guide-heading h2 {font-size:calc(var(--button-size) * 1.1)}
+body.mobile-build.large-ui #reader-content h2 {font-size:var(--note-title);line-height:1.18}
+body.mobile-build.large-ui #reader-list button {grid-template-columns:minmax(0,1fr)}
+body.mobile-build.large-ui #reader-content :is(h2,h3,p) {hyphens:auto}
+body.mobile-build.large-ui #study-scroll #work:has(#discover-nav) > .set-heading {
+  float:none;
+  clear:both;
+  max-width:none;
+  width:100%;
+  margin:0;
+  flex-wrap:wrap;
+}
+body.mobile-build.large-ui #study-scroll #work > .set-heading h2 {
+  flex:1 1 min-content;
+  min-width:min-content;
+  word-break:normal;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+body.mobile-build.large-ui #study-scroll .set-heading {flex-wrap:wrap}
+body.mobile-build.large-ui #study-scroll .study-row {flex-wrap:wrap}
+body.mobile-build.large-ui #study-scroll .study-row button:first-child {flex:1 1 8rem}
+body.mobile-build.large-ui #study-scroll :is(.study-row button:not(:first-child),.set-heading button) {
+  width:auto;
+  max-width:100%;
+  min-width:min-content;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+body.mobile-build.large-ui #study-scroll .study-row button:not(:first-child) {justify-content:center}
+

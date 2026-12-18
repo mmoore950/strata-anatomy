@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Strata · 3D Anatomy Atlas</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/mark.svg" alt="" />Strata<span>3D Anatomy</span>
+      </div>
+      <nav aria-label="Anatomy modes">
+        <button data-act="explore" class="active" aria-pressed="true" title="Browse layers and inspect anatomy">Explore</button>
+        <button id="open-imaging" aria-haspopup="dialog">Imaging</button>
+        <button id="movement" aria-controls="movement-menu" aria-expanded="false">Movement</button>
+        <button id="open-studies" aria-haspopup="dialog" title="Lessons, review, quizzes and saved views">Study</button>
+      </nav>
+      <div id="movement-menu" role="group" aria-label="Choose a movement" hidden>
+        <button data-act="motion" aria-pressed="false" title="Watch the selected muscle work"><b>Muscle demo</b><small>See one muscle work</small></button>
+        <button data-act="pose" aria-pressed="false" title="Drag joints and adjust the pose"><b>Pose</b><small>Move individual joints</small></button>
+        <button data-act="actions" aria-pressed="false" title="Watch activities like walking and running"><b>Activities</b><small>Watch the whole body</small></button>
+      </div>
+      <div class="commands">
+        <button data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo" aria-keyshortcuts="Control+z Meta+z"><i data-lucide="undo-2"></i></button>
+        <button id="more-tools" aria-label="More tools" title="More tools" aria-controls="extra-tools" aria-expanded="false"><i data-lucide="ellipsis"></i></button>
+        <div id="extra-tools" role="group" aria-label="More tools">
+          <button data-act="undoContext" id="undo-context">Undo</button>
+          <button data-act="redo" title="Redo (Ctrl+Y)" aria-label="Redo" aria-keyshortcuts="Control+y Meta+Shift+z"><i data-lucide="redo-2"></i><span>Redo</span></button>
+          <button data-act="help" title="Atlas guide and sources" aria-label="Atlas guide and sources"><i data-lucide="circle-help"></i><span>Atlas guide</span></button>
+          
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="stage">
+        <canvas id="view" aria-label="Interactive human anatomy model"></canvas>
+        <div id="study-bar" class="glass" hidden></div>
+        <svg id="wire">
+          <path />
+          <circle r="4" /></svg
+        ><button id="tag" data-act="focus"></button>
+        <div id="labels"></div>
+        <div id="hover"></div>
+        <div id="coach" hidden>
+          <button data-act="help">Quick start</button
+          ><button aria-label="Dismiss quick start" data-act="dismissCoach">
+            ×
+          </button>
+        </div>
+        <div id="notice" role="status" hidden></div>
+        <button
+          id="layer-status"
+          data-act="retry"
+          aria-live="polite"
+          hidden
+        ></button>
+        <div class="corner">
+          <button id="mobile-menu" data-act="menu" aria-label="Systems" aria-controls="left">
+            <i data-lucide="layers"></i><span>Systems</span>
+          </button>
+          <button id="face-front" aria-label="Reset View, face forward and fit visible anatomy" title="Center visible anatomy from the front"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8m-4 0v3m-2 3 2-3 2 3"/><circle cx="12" cy="8" r="1.6"/></svg>Reset View</button>
+        </div>
+        <div id="nerve-bar">
+          <button id="choose-views" aria-haspopup="dialog" aria-controls="view-list">Views <i data-lucide="chevron-down"></i></button>
+          <button id="open-systems" aria-haspopup="dialog" aria-controls="system-sheet" title="Show or hide body systems">
+            <i data-lucide="layers"></i>Systems
+          </button>
+        </div>
+        <div class="zoom glass">
+          <button title="Zoom in" data-act="in">
+            <i data-lucide="plus"></i></button
+          ><button title="Zoom out" data-act="out">
+            <i data-lucide="minus"></i>
+          </button>
+          <hr />
+          <button title="Fit to screen (F)" aria-label="Fit to screen" aria-keyshortcuts="F" data-act="fit">
+            <i data-lucide="scan"></i><span>Fit</span></button
+          ><button id="mode-reset" aria-label="Reset movement" title="Reset movement" data-act="reset">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div class="dock glass" id="dock"></div>
+        <div id="loading" role="status">
+          <img src="/mark.svg" alt="" /><span>Loading anatomy…</span>
+          <button id="retry-start" hidden>Reload atlas</button>
+          <button id="fallback-study" hidden>Study without 3D</button>
+        </div>
+        <div id="gpu-lost" role="alert" hidden>
+          Graphics paused. Waiting for recovery…
+          <button id="retry-graphics">Reload atlas</button>
+        </div>
+      </div>
+      <aside id="left">
+        <div class="search glass">
+          <i data-lucide="search"></i
+          ><input
+            id="search"
+            spellcheck="false"
+            autocorrect="off"
+            aria-controls="results"
+            placeholder="Systems or parts"
+            autocomplete="off"
+            aria-label="Search systems, models and parts"
+          /><kbd>/</kbd
+          ><button data-act="clear" hidden aria-label="Clear search">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="panel" id="systems"></div>
+        <div class="panel" id="browse"></div>
+        <div class="panel" id="results" hidden>
+          <div id="result-summary" role="status"></div>
+          <div class="scroll" id="result-list"></div>
+        </div>
+        <button class="credits" data-act="help">
+          <i data-lucide="info"></i>Atlas guide & sources
+        </button>
+      </aside>
+      <aside id="right">
+        <div id="system-info" class="panel" hidden></div>
+        <div id="inspector" class="panel"></div>
+        <div id="restore"></div>
+      </aside>
+    </main>
+    <dialog id="view-list" aria-labelledby="camera-title" class="camera-panel">
+      <div><h2 id="camera-title">Views</h2><button autofocus id="views-close">Done</button></div>
+      <p id="camera-status"></p><div id="camera-grid"></div>
+      <p id="fit-hint">Reset View centers the visible anatomy facing forward. Fit keeps your current angle. Both keep your layers and selection.</p>
+      <button id="reset-atlas">Reset anatomy &amp; layers…</button>
+    </dialog>
+    <dialog id="reset-dialog" class="camera-panel" aria-labelledby="reset-title" aria-describedby="reset-scope">
+      <h2 id="reset-title">Reset anatomy &amp; layers?</h2>
+      <p id="reset-scope">Return to the starting model, layers and camera. This clears the selection, hidden parts, isolation and nerve settings. Saved views and Study progress stay on this device.</p>
+      <div><button autofocus id="reset-cancel">Cancel</button><button id="reset-confirm">Reset anatomy</button></div>
+    </dialog>
+    <dialog id="system-sheet" class="panel atlas-popup" aria-labelledby="systems-title">
+      <div class="popup-heading">
+        <h2 id="systems-title">Body systems</h2>
+        <button id="nerve-close" autofocus>Done</button>
+      </div>
+      <div class="popup-scroll">
+        <p id="system-hint"></p>
+        <div id="core-layers"></div>
+        <div id="gold-controls">
+          <button id="nerve-toggle" role="switch" aria-checked="false">
+            <span>Gold nerve paths<small>Trace nerves through the body</small></span>
+            <span class="track"></span>
+          </button>
+          <button id="nerve-options" aria-expanded="false" aria-controls="nerve-panel">
+            <i data-lucide="sliders-horizontal"></i>Region, side &amp; opacity <i data-lucide="chevron-down"></i>
+          </button>
+          <div id="nerve-panel" hidden>
+          <label
+            >Region
+            <select id="nerve-region" aria-label="Nerve region"></select
+          ></label>
+          <label
+            >Side
+            <select id="nerve-side" aria-label="Nerve side">
+              <option value="">Both sides</option>
+              <option>Right</option>
+              <option>Left</option>
+            </select></label
+          >
+          <label>Opacity <output id="nerve-percent">90%</output></label>
+          <input
+            type="range"
+            min="15"
+            max="100"
+            value="90"
+            aria-label="Nerve opacity"
+            id="nerve-opacity"
+          />
+          <div id="nerve-count" role="status"></div>
+          <button id="nerve-all">Reset filters</button>
+          </div>
+        </div>
+        <label id="overlap-setting" hidden>When parts overlap
+          <select id="tap-priority">
+            <option value="">Ask</option><option value="Muscles">Muscles</option><option value="Nerves">Nerves</option>
+          </select>
+        </label>
+        <div id="more-layers"></div>
+        <button id="system-browse"></button>
+      </div>
+    </dialog>
+    <dialog id="pick-part" class="panel atlas-popup" aria-labelledby="pick-title">
+      <div class="popup-heading"><h2 id="pick-title">Select a part</h2><button id="pick-cancel" autofocus>Cancel</button></div>
+      <div id="pick-items" class="popup-scroll"></div>
+    </dialog>
+    <dialog id="demo-picker" class="panel" aria-labelledby="demo-title" aria-describedby="demo-hint">
+      <div class="heading"><h2 id="demo-title">Choose a muscle</h2><button id="cancel-demo" autofocus>Cancel</button></div>
+      <p id="demo-hint"></p>
+      <label for="find-demo">Muscle or body area</label>
+      <input type="search" id="find-demo" placeholder="Try thigh, biceps or calf" autocomplete="off" maxlength="100" aria-controls="demo-results"/>
+      <p id="demo-count" role="status"></p>
+      <div id="demo-results"></div>
+    </dialog>
+    <dialog id="reading" class="panel">
+      <button class="float" aria-label="Close" data-act="dismiss">
+        <i data-lucide="x"></i>
+      </button>
+      <div id="article"></div>
+    </dialog>
+    <dialog id="studies" class="panel" aria-label="Study tools"></dialog>
+    <dialog id="reader" class="panel" aria-label="Anatomy reference">
+      <div class="guide-heading">
+        <button type="button" id="exit-reader" class="float">Close</button>
+        <h2>Study notes</h2>
+      </div>
+      <div id="reader-search">
+        <input
+          type="search"
+          id="keyword"
+          placeholder="Systems or parts"
+          aria-label="Search study notes"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <select id="topic" aria-label="Filter by body system"></select>
+        <p id="reader-summary" role="status"></p>
+        <div id="reader-list"></div>
+        <button id="reader-more" hidden>More results</button>
+      </div>
+      <section id="reader-details" hidden>
+        <button id="reader-back">← Results</button>
+        <div id="reader-content"></div>
+        <button id="reader-open">View in 3D</button>
+      </section>
+      <p class="reader-note">
+        For learning only. Coverage varies by structure. The atlas has not been
+        clinically validated.
+      </p>
+    </dialog>
+    <dialog id="help" class="panel" aria-label="Atlas guide">
+      <div class="guide-heading">
+        <button data-act="closeHelp" aria-label="Close" class="float">
+          <i data-lucide="x"></i>
+        </button>
+        <h2>Atlas guide</h2>
+      </div>
+      <p class="guide-lead">
+        In <b>Explore</b>, open <b>Systems</b> to search parts and combine layers. <b>Reset View</b> centers visible anatomy facing forward. <b>Fit</b> keeps your current angle. <b>Views</b> offers other angles. Tap the model to select a part. Open <b>Movement</b> for muscle demos, poses and activities. <b>Imaging</b> opens MRI and model sections. <b>Study</b> has lessons and review.
+        
+      </p>
+      <div class="guide-start">
+        <button id="study-intro">
+          <b>Study tools</b
+          ><span
+            >Build a lesson, practice for exams or review due questions.</span
+          >
+        </button>
+        <button data-act="startGuide-find">
+          <b>Find a structure</b
+          ><span>Search by name or browse the body systems.</span>
+        </button>
+        <button data-act="startGuide-explore">
+          <b>Explore the arm</b
+          ><span>Hide the biceps to reveal the muscle beneath.</span>
+        </button>
+        <button data-act="startGuide-motion">
+          <b>Try Muscle demo</b
+          ><span>Watch the biceps bend the elbow.</span>
+        </button>
+        <button data-act="solo-organs">
+          <b>Explore internal organs</b
+          ><span
+            >Choose an organ, then isolate it or reveal deeper structures.</span
+          >
+        </button>
+        <button data-act="startGuide-arm">
+          <b>Turn the palm</b
+          ><span>Start with a bent elbow. Try Supinate and Pronate.</span>
+        </button>
+        <button data-act="startGuide-side">
+          <b>Move sideways</b
+          ><span>Drag an elbow outward or slide the head ring to tilt.</span>
+        </button>
+        <button data-act="startGuide-actions">
+          <b>Try Activities</b
+          ><span>Choose an action and scrub through muscle effort.</span>
+        </button>
+        <button id="read-text">
+          <b>Study without 3D</b
+          ><span>Read structure notes and muscle attachments.</span>
+        </button>
+      </div>
+      <h3>Controls</h3>
+      <p>Imaging contains six regional MRI scans per subject, with gaps. The brain average comes from a different dataset. Atlas sections are model slices. Approximate labels cover selected interiors only.</p>
+      <p>Study only. Movement cues illustrate relative effort, not measured force or a prescribed exercise. Do not use these illustrations for diagnosis or treatment.</p>
+      <p>
+        Study opens a menu over the atlas. Close returns to the model. Use Done
+        to leave a section or cycle, Explore to leave movement, and Views → Reset anatomy &amp; layers to start over. Fit keeps your angle. On small screens, More tools (•••) contains Redo and this guide. Saved work stays on this device.
+      </p>
+      <p>
+        Drag to orbit, scroll or pinch to zoom, and right-drag or use two
+        fingers to pan. Click a structure to inspect it. Select a system’s name
+        to see it alone. Use the eye to layer it with other systems.
+      </p>
+      <p>
+        Search with <kbd>/</kbd>, hide the selection with <kbd>H</kbd>, isolate
+        with <kbd>I</kbd>. In Explore, tap <b>Fit</b> or press <kbd>F</kbd>
+        to center all visible layers at the current angle. Use Focus for the selection alone.
+        <kbd>R</kbd> restores the default view. Search results marked “Text
+        only” describe structures without a separate mesh. Use Escape to step
+        out of a search, isolation or movement.
+      </p>
+      <p>
+        Tap Hide now in the toolbar or Hide in the details to remove the
+        selection immediately. Undo brings it back. With nothing selected,
+        choose Hide mode, tap each part to hide it and tap Done to finish.
+        Isolate shows the selection immediately. With nothing selected, tap Isolate and then tap a part, or Cancel. Show full body returns to your layers and keeps hidden parts hidden. Restore hidden reveals those parts. Undo reverses the last change. On phones, More names the change. Select a muscle or group and tap
+        Muscle demo to start. Choose Explore to return. For muscles without a joint
+        demonstration, a pulse identifies the selected tissue.
+      </p>
+      <h3>Layers and nerve paths</h3>
+      <p>Open Systems to combine layers. Nerves shows structures at their anatomical depth.
+        Use Gold nerve paths on the main model to trace selected pathways through other tissues.
+        Choose Region, side &amp; opacity to filter the paths. The female body has its own Nerves layer
+        for the upper spinal cord and cranial nerves.</p>
+      <p>In Explore, tap a part to select it. If visible parts overlap, choose by name and system.
+        For repeated taps, use When parts overlap in Systems → Path settings to prefer muscles or nerves. Reset restores Ask.
+        Gold paths are enlarged at a distance and move approximately with the joints.
+        They do not simulate nerve tension or gliding. Choose Full body in Muscle demo for more context.</p>
+      <h3>Movement tools</h3>
+      <p>
+        In Muscle demo, tap Full body to see the selected action in context. Pose
+        lets you drag rings or use sliders. Choose Bend, Sideways or Rotate below
+        the model. Switch between Right, Left and Both. Use the region selector
+        to reach every joint. The forearm starts palm forward in supination.
+        Lift the knee and release it with Gravity on to let the lower leg swing.
+        Turn gravity off to freeze the knee angle.
+      </p>
+      <p>
+        In Activities, use the timeline to follow muscle effort. Choose Appearance in Pose or Activities
+        for muscle volume, the fat layer, skin tone and opacity. These are
+        visual adjustments. Action timing and effort bars are educational
+        estimates. They do not measure force, electrical activity or individual
+        body composition.
+      </p>
+      <h3>Coverage and limitations</h3>
+      <p id="coverage"></p>
+      <p>
+        Female pelvic study adapted from the
+        <a
+          href="https://humanatlas.io/3d-reference-library"
+          target="_blank"
+          rel="noreferrer"
+          >HuBMAP Human Reference Atlas</a
+        >
+        by Kristen Browne, Heidi Schlehlein, Bruce W. Herr II, Ellen Quardokus,
+        Andreas Bueckle and Katy Börner via
+        <a
+          href="https://github.com/organui/uterus-3d"
+          target="_blank"
+          rel="noreferrer"
+          >OrganUI</a
+        >
+        under
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC BY 4.0</a
+        >. Adaptations include grouping, scaling, recoloring and mesh
+        simplification. Two anterior heart valve leaflets were aligned from
+        BodyParts3D, © The Database Center for Life Science, CC BY 4.0.
+      </p>
+      <p>
+        Muscle demo shows simplified joint rotations and illustrative changes in
+        muscle shape. Highlighted muscles are examples of contributors. Angles
+        describe the demonstration only. Attachments, joint paths, tissue
+        contact and force have not been biomechanically validated.
+      </p>
+      <p>
+        Study aid only. Individual anatomy varies. Labels and notes have not
+        been independently reviewed for clinical use.
+      </p>
+      <h3>Sources and licensing</h3><p id="adrenal-source">BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. The Strata adrenal gland surfaces use BodyParts3D 4.0 FJ3129 (left) and FJ3130 (right), aligned and quantized for the 3D atlas. The derived male model sections incorporate these surfaces. The distinct MRI tissues use their original independent source data. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener noreferrer">BodyParts3D license</a>.</p><p id="kidney-source">BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. The Strata kidney surfaces use BodyParts3D 4.0 FJ3145 and FJ3147, aligned and quantized for the 3D atlas. The male model sections incorporate these two surfaces. MRI kidney labels use a separate MRI data pipeline. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener noreferrer">BodyParts3D license</a>.</p>
+      <p>
+        Female body overview ·
+        <a
+          href="https://github.com/MervinR07/open-anatomy-3d"
+          target="_blank"
+          rel="noopener"
+          >Open Anatomy 3D</a
+        >, adapted from BodyParts3D © The Database Center for Life Science and
+        HuBMAP Human Reference Atlas (CC BY 4.0), with a MakeHuman surface
+        (CC0). Strata regrouped and compressed the shapes. These are fitted
+        reference structures, including grouped muscles, separate from the
+        pelvic model.
+      </p>
+      <p>
+        Movement reference ·
+        <a
+          href="https://anatomy.ttuhscep.edu/anatomytables/muscles_alpha.html"
+          target="_blank"
+          rel="noreferrer"
+          >Texas Tech muscle action tables</a
+        >. The demonstrations cover selected actions. A muscle may assist in
+        some positions. Highlighted surfaces can include fibers with different
+        roles.
+      </p>
+      <p>
+        Activity references include
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3262943/"
+          target="_blank"
+          rel="noreferrer"
+          >incline walking</a
+        >,
+        <a
+          href="https://pubmed.ncbi.nlm.nih.gov/25498364/"
+          target="_blank"
+          rel="noreferrer"
+          >stairs</a
+        >,
+        <a
+          href="https://pubmed.ncbi.nlm.nih.gov/22573774/"
+          target="_blank"
+          rel="noreferrer"
+          >running</a
+        >,
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+          target="_blank"
+          rel="noreferrer"
+          >squats</a
+        >
+        and
+        <a
+          href="https://www.nature.com/articles/s41597-019-0323-z"
+          target="_blank"
+          rel="noreferrer"
+          >walking and stair EMG</a
+        >. The skin surface is adapted from BodyParts3D 4.0, FJ2810, © The
+        Database Center for Life Science,
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC BY 4.0</a
+        >. It was aligned, simplified and rigged for illustration.
+      </p>
+      <p>
+        Attachment and nerve summaries describe typical anatomy. Some
+        subdivisions share a whole-muscle summary. See the
+        <a
+          href="https://anatomy.ttuhscep.edu/anatomytables/muscles_alpha.html"
+          target="_blank"
+          rel="noreferrer"
+          >Texas Tech gross anatomy tables</a
+        >
+        for comparison.
+      </p>
+      <p>
+        Adapted from
+        <a
+          href="https://github.com/Z-Anatomy/Models-of-human-anatomy"
+          target="_blank"
+          rel="noreferrer"
+          >Z-Anatomy – The libre 3D atlas of anatomy</a
+        >
+        by Gauthier Kervyn, Marcin Zielinski and contributors, based on
+        <a
+          href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html"
+          target="_blank"
+          rel="noreferrer"
+          >BodyParts3D – The Database Center for Life Science</a
+        >
+        (Kousaku Okubo, historical CC BY-SA 2.1 Japan notice). Includes references to University
+        of Washington brain models and University of Dundee CAHID cranial nerves
+        and foramina (CC BY 4.0). Seven additional pharyngeal and soft palate
+        meshes were aligned and converted from BodyParts3D, © The Database
+        Center for Life Science licensed under
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC Attribution 4.0 International</a
+        >. Selected systems were converted, relabeled, shaded and posed. Adapted
+        model and atlas data are licensed under
+        <a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC BY-SA 4.0</a
+        >.
+      </p>
+      <p>
+        Study references include
+        <a
+          href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction"
+          target="_blank"
+          rel="noreferrer"
+          >OpenStax Anatomy and Physiology 2e</a
+        >
+        and
+        <a
+          href="https://anatomy.ttuhscep.edu/anatomytables/muscles.html"
+          target="_blank"
+          rel="noreferrer"
+          >Texas Tech Medical Gross Anatomy</a
+        >. Further reading links follow the atlas’s Wikipedia references.
+      </p>
+      <details>
+        <summary>MiniSearch · MIT license</summary>
+        <p>
+          Copyright 2022 Luca Ongaro Permission is hereby granted, free of
+          charge, to any person obtaining a copy of this software and associated
+          documentation files (the "Software"), to deal in the Software without
+          restriction, including without limitation the rights to use, copy,
+          modify, merge, publish, distribute, sublicense, and/or sell copies of
+          the Software, and to permit persons to whom the Software is furnished
+          to do so, subject to the following conditions: The above copyright
+          notice and this permission notice shall be included in all copies or
+          substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS
+          IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+          NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+          PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+          OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+          LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+          ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+          OTHER DEALINGS IN THE SOFTWARE.
+        </p>
+      </details>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
